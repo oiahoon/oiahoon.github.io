@@ -2,7 +2,7 @@
 
 **Project:** Joey's Notes - Modern Astro Blog  
 **Status:** Active / Improving  
-**Last Updated:** 2026-07-16
+**Last Updated:** 2026-12-28
 
 ## Current Baseline (Source of Truth)
 
@@ -12,9 +12,9 @@ This document is the single baseline entry for current project status. Metrics b
 
 | Metric | Current Value | Verified By | Date |
 |---|---:|---|---|
-| Build Time | 1.53s | `npm run build` | 2026-07-16 |
-| Pages Generated | 189 | `npm run build` | 2026-07-16 |
-| Build Result | Success | `npm run build` | 2026-07-16 |
+| Build Time | 6.41s | `npm run build` | 2026-12-28 |
+| Pages Generated | 335 | `npm run build` | 2026-12-28 |
+| Build Result | Success | `npm run build` | 2026-12-28 |
 
 ### Verification Command
 
