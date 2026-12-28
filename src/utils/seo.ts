@@ -57,7 +57,7 @@ export function generateWebsiteStructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Joey's Notes",
-    "description": "Joey Huang 的摄影作品、生活观察，以及一些早年的工程笔记。",
+    "description": "Joey Huang 的摄影作品，以及关于技术和生活的随笔。",
     "url": "https://notes.miaowu.org",
     "author": {
       "@type": "Person",

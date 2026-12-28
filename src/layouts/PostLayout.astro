@@ -1,4 +1,5 @@
 ---
+import { getEntry } from 'astro:content';
 import SpotlightLayout from './SpotlightLayout.astro';
 import PhotographyLayout from './PhotographyLayout.astro';
 import { generateBlogPostStructuredData } from '../utils/seo';
@@ -33,16 +34,28 @@ const copy = lang === 'zh'
       filed: '文章标签',
       notesArchive: '文章归档',
       allTags: '所有标签',
+      readNext: '接着读',
     }
   : {
       backToArchive: 'Back to notes archive',
       filed: 'Article tags',
       notesArchive: 'Notes archive',
       allTags: 'All tags',
+      readNext: 'Read next',
     };
 const fallbackTitle = title || (type === 'photography'
   ? `摄影作品 · ${date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}`
   : '文章');
+
+// Keep the end of an essay quiet unless there is a specific follow-up to offer.
+const readingPairs: Record<string, string> = {
+  '2026-12-28-before-moving-to-the-us': '2026-12-28-whose-time-does-ai-save',
+  '2026-12-28-whose-time-does-ai-save': '2026-05-01-spec-driven-development-for-ai',
+  '2026-05-01-spec-driven-development-for-ai': '2026-05-01-agentic-coding-context-system',
+  'install-docker-on-mac': 'docker-clean-up-commands',
+};
+const nextSlug = type === 'article' && slug ? readingPairs[slug] : undefined;
+const nextNote = nextSlug && nextSlug !== slug ? await getEntry('posts', nextSlug) : undefined;
 
 const postUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const previewImage = header_img || (type === 'photography' && gallery?.[0]?.src);
@@ -95,7 +108,7 @@ const structuredData = generateBlogPostStructuredData({
               <UiIcon name="arrowLeft" size={14} />
               <span data-article-link-label>{copy.backToArchive}</span>
             </a>
-            <p class="entry-meta skeleton-text">
+            <p class="entry-meta">
               <time datetime={date.toISOString()}>
                 {date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', {
                   year: 'numeric',
@@ -107,24 +120,25 @@ const structuredData = generateBlogPostStructuredData({
               {author}
             </p>
           </div>
-          <h1
-            class="skeleton-text"
-            style={slug ? `view-transition-name: article-title-${slug};` : undefined}
-          >
+          <h1 style={slug ? `view-transition-name: article-title-${slug};` : undefined}>
             {fallbackTitle}
           </h1>
-          {subtitle && <p class="article-subtitle skeleton-text">{subtitle}</p>}
+          {subtitle && <p class="article-subtitle">{subtitle}</p>}
         </header>
-
-        <div class="text-skeleton-stack" aria-hidden="true">
-          {Array.from({ length: 8 }, () => <span />)}
-        </div>
 
         <div class="prose prose-lg text-content-block" data-article-content>
           <slot />
         </div>
 
         <footer class="article-footer">
+          {nextNote && !nextNote.data.draft && nextNote.data.type === 'article' && nextNote.data.title && (
+            <p class="article-related">
+              <span class="muted">{copy.readNext}</span>
+              <a href={`/posts/${nextNote.id}/`} class="article-link" data-astro-prefetch data-article-link="subtle">
+                <span data-article-link-label>{nextNote.data.title}</span>
+              </a>
+            </p>
+          )}
           {tags.length > 0 && (
             <nav class="article-tags" aria-label={copy.filed}>
               {tags.map((tag) => (
@@ -140,7 +154,7 @@ const structuredData = generateBlogPostStructuredData({
               <UiIcon name="arrowLeft" size={14} />
               <span data-article-link-label>{copy.notesArchive}</span>
             </a>
-            <a href="/tags/" class="article-link muted" data-astro-prefetch data-article-link>
+            <a href="/tags/#articles" class="article-link muted" data-astro-prefetch data-article-link>
               <span data-article-link-label>{copy.allTags}</span>
               <UiIcon name="arrowRight" size={14} />
             </a>
@@ -231,6 +245,22 @@ const structuredData = generateBlogPostStructuredData({
       margin-top: clamp(2.5rem, 6vw, 4rem);
       padding-top: 1rem;
       border-top: 1px solid var(--line);
+    }
+
+    .article-related {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0.85rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.875rem;
+    }
+
+    .article-related a {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.6;
+      font-weight: 600;
     }
 
     .article-tags {

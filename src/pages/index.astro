@@ -5,12 +5,12 @@ import ProgressiveImage from '../components/ProgressiveImage.astro';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 const sorted = posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
-const legacyNotes = sorted.filter((p) => p.data.type !== 'photography').slice(0, 4);
+const recentNotes = sorted.filter((p) => p.data.type !== 'photography').slice(0, 4);
 const photographs = sorted.filter((p) => p.data.type === 'photography' && p.data.gallery?.[0]);
 const [heroPhoto, ...otherPhotos] = photographs;
 const selectedPhotos = otherPhotos.slice(0, 5);
 
-const description = 'Joey Huang 的摄影作品、生活观察，以及一些早年的工程笔记。';
+const description = 'Joey Huang 的摄影作品，以及关于技术和生活的随笔。';
 
 function photoImage(photo: typeof photographs[number]) {
   return photo.data.gallery?.[0];
@@ -44,10 +44,10 @@ function photoMeta(photo: typeof photographs[number]) {
 
       <div class="home-hero__copy">
         <h1 style="view-transition-name: site-identity-title;">Photographs & field notes.</h1>
-        <p class="home-hero__lede">街头、车窗、咖啡馆、树影与水面里的微光。这里保存我的摄影作品、生活观察，以及一些早年的工程笔记。</p>
+        <p class="home-hero__lede">街头、车窗、咖啡馆，树影和水面上的光。这里有我拍的照片，也有关于技术和生活的随笔。</p>
         <div class="home-hero__actions">
           <a href="/photography/" class="home-button" data-astro-prefetch>Browse photographs</a>
-          <a href="/about/" class="home-text-link" data-astro-prefetch>Read about Joey</a>
+          <a href="/articles/" class="home-text-link" data-astro-prefetch>Read notes</a>
         </div>
       </div>
     </div>
@@ -93,7 +93,7 @@ function photoMeta(photo: typeof photographs[number]) {
   <section class="home-section">
     <div class="shell home-about">
       <h2>Joey Huang</h2>
-      <p>Software engineer by trade, photographer by curiosity. 拍拍街头、咖啡馆、旅行和安静日常，也把早年的工程笔记留作可查阅的 archive。</p>
+      <p>Software engineer by trade, photographer by curiosity. 闲下来的时候，喜欢拿着相机出门逛一下午。</p>
       <a href="/about/" data-astro-prefetch>About Joey</a>
     </div>
   </section>
@@ -106,7 +106,7 @@ function photoMeta(photo: typeof photographs[number]) {
       </div>
 
       <div class="legacy-list">
-        {legacyNotes.map((post) => (
+        {recentNotes.map((post) => (
           <article class="legacy-row">
             <time datetime={post.data.date.toISOString()}>
               {post.data.date.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).replaceAll('/', '.')}

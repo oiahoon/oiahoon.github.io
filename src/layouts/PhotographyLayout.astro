@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import ProgressiveImage from '../components/ProgressiveImage.astro';
 import UiIcon from '../components/UiIcon.astro';
+import { resolveResponsiveSrcSet } from '../utils/responsive-images';
 
 export interface Props {
   slug?: string;
@@ -26,6 +27,10 @@ export interface Props {
 const { slug, title, subtitle, date, tags, header_img, description, lang, gallery, camera, location, publishedDate, unsplash, previousPhoto, nextPhoto, photoCollection = [] } = Astro.props;
 const cover = header_img || gallery?.[0]?.src;
 const heroPhoto = gallery?.[0];
+const normalizeCaption = (value?: string) => value?.trim().toLowerCase().replace(/[.。!?！？]+$/, '');
+const heroSubtitle = [subtitle, heroPhoto?.caption].find((text) =>
+  text?.trim() && normalizeCaption(text) !== normalizeCaption(title)
+);
 const galleryPhotos = heroPhoto ? gallery.slice(1) : gallery ?? [];
 const allPhotos = heroPhoto ? [heroPhoto, ...galleryPhotos] : galleryPhotos;
 const totalPhotos = heroPhoto ? galleryPhotos.length + 1 : galleryPhotos.length;
@@ -229,7 +234,7 @@ const navigation = [
                 {date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'long' })}
               </p>
               {title && <h1 class="photo-hero__title" style={photoTransitionName ? `view-transition-name: photo-title-${slug};` : undefined}>{title}</h1>}
-              {(subtitle || heroPhoto.caption) && <p class="photo-hero__subtitle">{subtitle || heroPhoto.caption}</p>}
+              {heroSubtitle && <p class="photo-hero__subtitle">{heroSubtitle}</p>}
               {unsplash && (
                 <p class="photo-hero__attribution">
                   Photo by <a href={unsplashProfileUrl} target="_blank" rel="noopener noreferrer">{unsplash.photographer}</a> on <a href={unsplashPhotoUrl} target="_blank" rel="noopener noreferrer">Unsplash</a>
@@ -333,20 +338,15 @@ const navigation = [
       {nearbyPhotoCollection.length > 1 && (
         <section class="photo-work-strip" aria-label="更多摄影作品">
           <div class="photo-work-strip__head">
-            <div>
-              <p class="photo-work-strip__eyebrow"><UiIcon name="image" size={14} /> <span>More from this series</span></p>
-              <h2 class="photo-work-strip__title">Continue browsing photographs</h2>
-            </div>
+            <h2 class="photo-work-strip__title">继续浏览</h2>
             {(previousPhoto || nextPhoto) && (
-              <p class="photo-work-strip__hint">
+              <nav class="photo-work-strip__hint" aria-label="相邻摄影作品">
+                {previousPhoto && <a href={`/posts/${previousPhoto.slug}/`} data-astro-prefetch>← 较新</a>}
                 <span>{String(activeWorkIndex + 1).padStart(2, '0')} / {String(totalWorks).padStart(2, '0')}</span>
-                {(previousPhoto || nextPhoto) && <span>·</span>}
-                {previousPhoto && <span>← 较新</span>}
-                {previousPhoto && nextPhoto && <span>·</span>}
-                {nextPhoto && <span>较早 →</span>}
-              </p>
+                {nextPhoto && <a href={`/posts/${nextPhoto.slug}/`} data-astro-prefetch>较早 →</a>}
+              </nav>
             )}
-            <a href="/photography/" class="photo-work-strip__all" data-astro-prefetch>All photographs</a>
+            <a href="/photography/" class="photo-work-strip__all" data-astro-prefetch>全部摄影</a>
           </div>
 
           <div class="photo-work-strip__rail" data-work-rail>
@@ -359,6 +359,8 @@ const navigation = [
               >
                 <img
                   src={work.image}
+                  srcset={work.image && resolveResponsiveSrcSet(work.image, [224, 448, 672])}
+                  sizes="(min-width: 1024px) 15rem, (min-width: 721px) 17rem, 14rem"
                   alt={work.title || '摄影作品预览'}
                   class="photo-work-strip__thumb"
                   loading="lazy"
@@ -396,7 +398,7 @@ const navigation = [
           <div class="photo-footer__grid">
             <section>
               <p class="photo-footer__title">Joey's Notes</p>
-              <p class="photo-footer__copy">Photographs, field notes, and a legacy archive of engineering notes.</p>
+              <p class="photo-footer__copy">Photographs, field notes, and essays on technology and everyday life.</p>
             </section>
 
             <section>
@@ -1130,44 +1132,57 @@ const navigation = [
   }
 
   .photo-work-strip__head {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
     gap: 1rem;
     margin-bottom: 1rem;
   }
 
-  .photo-work-strip__eyebrow {
-    margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
-    font-size: 0.74rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(226, 232, 240, 0.56);
-  }
-
   .photo-work-strip__title {
-    margin: 0.45rem 0 0;
+    margin: 0;
     font-size: clamp(1.15rem, 2.1vw, 1.55rem);
     color: rgba(248, 250, 252, 0.96);
   }
 
   .photo-work-strip__hint {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 0.45rem;
-    margin: 0;
-    font-size: 0.76rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(226, 232, 240, 0.52);
+    gap: 1.25rem;
+    white-space: nowrap;
+    font-size: 0.84rem;
+    color: rgba(238, 231, 220, 0.72);
+  }
+
+  .photo-work-strip__hint span {
+    grid-column: 2;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+  }
+
+  .photo-work-strip__hint a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .photo-work-strip__hint span + a {
+    justify-self: end;
+  }
+
+  .photo-work-strip__hint a:is(:hover, :focus-visible) {
+    color: #eee7dc;
   }
 
   .photo-work-strip__all {
+    grid-column: -2;
+    grid-row: 1;
+    justify-self: end;
     display: inline-flex;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     align-items: center;
     border-bottom: 1px solid rgba(208, 138, 114, 0.5);
     color: rgba(238, 231, 220, 0.78);
@@ -1590,6 +1605,17 @@ const navigation = [
   }
 
   @media (max-width: 720px) {
+    .photo-work-strip__head {
+      grid-template-columns: 1fr auto;
+      row-gap: 0.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .photo-work-strip__hint {
+      grid-column: 1 / -1;
+      gap: 0.5rem;
+    }
+
     .photo-topbar__inner {
       gap: 0.75rem;
       padding-inline: 0.9rem;
@@ -1747,6 +1773,27 @@ const navigation = [
   }
 </style>
 
+<script>
+  import { navigate } from 'astro:transitions/client';
+
+  // Keep the archive origin through the same Astro swap as next/previous links.
+  function openRandomPhoto(this: HTMLButtonElement) {
+    const gallery = this.closest<HTMLElement>('[data-photo-work-paths]');
+    if (!gallery) return;
+    const paths: string[] = JSON.parse(gallery.dataset.photoWorkPaths || '[]');
+    const candidates = paths.filter((path) => path !== gallery.dataset.currentPhotoPath);
+    const destination = candidates[Math.floor(Math.random() * candidates.length)];
+    if (destination) void navigate(destination, { sourceElement: this });
+  }
+
+  function bindRandomPhoto() {
+    document.querySelector<HTMLButtonElement>('[data-random-photo]')?.addEventListener('click', openRandomPhoto);
+  }
+
+  bindRandomPhoto();
+  document.addEventListener('astro:page-load', bindRandomPhoto);
+</script>
+
 <script is:inline data-astro-rerun>
   (() => {
   const galleryRoot = document.querySelector('.photo-page');
@@ -1764,10 +1811,6 @@ const navigation = [
   const lightboxTriggers = Array.from(document.querySelectorAll('[data-open-lightbox]'));
   const galleryData = galleryRoot?.getAttribute('data-photo-gallery');
   const photos = galleryData ? JSON.parse(galleryData) : [];
-  const workPathsData = galleryRoot?.getAttribute('data-photo-work-paths');
-  const photoWorkPaths = workPathsData ? JSON.parse(workPathsData) : [];
-  const currentPhotoPath = galleryRoot?.getAttribute('data-current-photo-path');
-  const randomPhotoButton = document.querySelector('[data-random-photo]');
   const topbar = document.querySelector('.photo-topbar');
   const heroTopOverlay = document.querySelector('[data-photo-overlay-top]');
   const heroBottomOverlay = document.querySelector('[data-photo-overlay-bottom]');
@@ -1848,13 +1891,6 @@ const navigation = [
 
   const activeWorkLink = workLinks.find((link) => link.classList.contains('is-active'));
   centerInlineItem(activeWorkLink);
-
-  randomPhotoButton?.addEventListener('click', () => {
-    const candidates = photoWorkPaths.filter((path) => path !== currentPhotoPath);
-    if (!candidates.length) return;
-    const destination = candidates[Math.floor(Math.random() * candidates.length)];
-    if (destination) window.location.assign(destination);
-  }, { signal: controller.signal });
 
   function renderLightbox() {
     const current = photos[lightboxIndex];

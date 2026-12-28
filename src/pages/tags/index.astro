@@ -4,81 +4,82 @@ import SpotlightLayout from '../../layouts/SpotlightLayout.astro';
 import UiIcon from '../../components/UiIcon.astro';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
-const tagCounts = new Map<string, number>();
-posts.forEach((post) => {
-  post.data.tags.forEach((tag) => {
-    tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
-  });
-});
+const groups = [
+  { id: 'articles', name: '文章', unit: '篇', posts: posts.filter(({ data }) => data.type !== 'photography') },
+  { id: 'photography', name: '摄影', unit: '张', posts: posts.filter(({ data }) => data.type === 'photography') },
+].map(({ id, name, unit, posts }) => {
+  const counts = new Map<string, number>();
+  for (const { data } of posts) {
+    for (const tag of new Set(data.tags)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  const tags = [...counts].map(([tag, count]) => ({
+    tag,
+    count,
+    source: id === 'photography' && tag === 'Unsplash',
+  })).sort((a, b) => Number(a.source) - Number(b.source) || b.count - a.count || a.tag.localeCompare(b.tag, 'zh-CN'));
+  return { id, name, unit, total: posts.length, tags, counts, maxCount: Math.max(...counts.values(), 1) };
+}).filter(({ tags }) => tags.length);
 
-const sortedTags = Array.from(tagCounts.entries()).sort(([tagA, countA], [tagB, countB]) => {
-  return countB - countA || tagA.localeCompare(tagB, 'zh-CN');
-});
-const maxCount = Math.max(...sortedTags.map(([, count]) => count), 1);
-const totalLinks = sortedTags.reduce((total, [, count]) => total + count, 0);
-
-function getWeight(count: number) {
-  const ratio = count / maxCount;
+function getWeight(ratio: number) {
   if (ratio >= 0.75) return 'xl';
   if (ratio >= 0.45) return 'lg';
   if (ratio >= 0.2) return 'md';
   return 'sm';
 }
 
-function getTagTransitionName(tag: string) {
+function tagTransitionStyle(tag: string) {
+  // The same tag can appear in both groups, but a transition name must be unique.
+  if (groups.filter(({ counts }) => counts.has(tag)).length > 1) return undefined;
   let hash = 0;
   for (let index = 0; index < tag.length; index += 1) {
     hash = ((hash << 5) - hash + tag.charCodeAt(index)) | 0;
   }
-  return `tag-label-${Math.abs(hash).toString(36)}`;
+  return `view-transition-name: tag-label-${Math.abs(hash).toString(36)};`;
 }
 ---
 
-<SpotlightLayout title="Tags | Joey's Notes" description="按标签浏览摄影作品、生活记录与早年工程笔记。" lang="zh">
+<SpotlightLayout title="Tags | Joey's Notes" description="按主题浏览技术随笔、生活记录与摄影作品。" lang="zh">
   <section class="section-gap tags-page">
     <div class="shell">
       <div class="hero-intro tags-hero">
         <p class="eyebrow tags-kicker"><UiIcon name="tag" size={14} /> <span>Tags</span></p>
         <h1 class="tags-title">Browse by tag.</h1>
-        <p class="tags-lede">按主题浏览摄影作品、生活记录与早年工程笔记。</p>
-
-        <dl class="tags-summary" aria-label="标签归档概览">
-          <div>
-            <dt>Tags</dt>
-            <dd>{sortedTags.length}</dd>
-          </div>
-          <div>
-            <dt>Posts</dt>
-            <dd>{posts.length}</dd>
-          </div>
-          <div>
-            <dt>Mentions</dt>
-            <dd>{totalLinks}</dd>
-          </div>
-        </dl>
+        <nav class="tags-summary" aria-label="标签分组">
+          {groups.map(({ id, name, total, unit }) => (
+            <a href={`#${id}`}>
+              <span>{name}</span>
+              <span class="muted">{total} {unit}</span>
+            </a>
+          ))}
+        </nav>
       </div>
 
-      <div class="tag-index" aria-label="所有标签">
-        {sortedTags.map(([tag, count]) => (
-          <a
-            href={`/tags/${encodeURIComponent(tag)}/`}
-            class={`tag-index__item tag-index__item--${getWeight(count)}`}
-            data-astro-prefetch
-            style={`view-transition-name: ${getTagTransitionName(tag)};`}
-            aria-label={`浏览 ${tag} 标签，共 ${count} 篇内容`}
-          >
-            <span class="tag-index__main">
-              <UiIcon name="tag" size={13} class="tag-index__icon" />
-              <span class="tag-index__name">#{tag}</span>
-            </span>
-            <span class="tag-index__meta">
-              <span class="tag-index__bar" aria-hidden="true"><span style={`--tag-weight: ${count / maxCount};`}></span></span>
-              <span class="tag-index__count">{count}</span>
-            </span>
-          </a>
-        ))}
-      </div>
-
+      {groups.map(({ id, name, unit, tags, maxCount }) => (
+        <section class="tag-group" id={id} aria-labelledby={`${id}-title`}>
+          <h2 id={`${id}-title`}>{name}主题</h2>
+          <div class="tag-index">
+            {tags.map(({ tag, count, source }) => (
+              <a
+                href={`/tags/${encodeURIComponent(tag)}/`}
+                class={`tag-index__item tag-index__item--${source ? 'sm' : getWeight(count / maxCount)}`}
+                data-astro-prefetch
+                style={tagTransitionStyle(tag)}
+                aria-label={`浏览 ${tag} ${source ? '来源' : '标签'}，含 ${count} ${unit}${id === 'photography' ? '摄影作品' : '文章'}`}
+              >
+                <span class="tag-index__main">
+                  <UiIcon name="tag" size={13} class="tag-index__icon" />
+                  <span class="tag-index__name">#{tag}</span>
+                  {source && <span class="tag-index__source muted">来源</span>}
+                </span>
+                <span class="tag-index__meta">
+                  {!source && <span class="tag-index__bar" aria-hidden="true"><span style={`--tag-weight: ${count / maxCount};`}></span></span>}
+                  <span class="tag-index__count">{count}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   </section>
 </SpotlightLayout>
@@ -111,52 +112,49 @@ function getTagTransitionName(tag: string) {
     font-weight: 600;
   }
 
-  .tags-lede {
-    width: min(38rem, 100%);
-    margin: 1.05rem auto 0;
-    color: color-mix(in srgb, var(--muted) 88%, var(--text));
-    font-size: clamp(0.98rem, 2.2vw, 1.08rem);
-    line-height: 1.8;
-  }
-
   .tags-summary {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1.15rem 2.2rem;
-    margin-top: 1.8rem;
-    color: var(--muted);
+    gap: 0 2rem;
+    margin-top: 1.25rem;
   }
 
-  .tags-summary div {
-    display: grid;
-    min-width: 4.2rem;
-    gap: 0.12rem;
-    text-align: center;
+  .tags-summary a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: 0.5rem;
+    text-decoration: underline var(--line);
+    text-underline-offset: 0.35em;
   }
 
-  .tags-summary dt {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .tags-summary a:is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration-color: currentColor;
   }
 
-  .tags-summary dd {
-    margin: 0;
-    color: var(--text);
-    font-family: var(--font-serif);
-    font-size: 1.72rem;
-    line-height: 1;
+  .tags-summary .muted,
+  .tag-index__source {
+    font-size: 0.8125rem;
+  }
+
+  .tag-group {
+    width: min(64rem, 100%);
+    margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+    scroll-margin-top: 6rem;
+  }
+
+  .tag-group h2 {
+    margin-bottom: 0.85rem;
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    font-weight: 600;
   }
 
   .tag-index {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(1.6rem, 4vw, 3.2rem);
-    width: min(64rem, 100%);
-    margin-top: clamp(2.2rem, 5vw, 3.4rem);
-    margin-inline: auto;
     border-top: 1px solid var(--line);
   }
 
@@ -263,28 +261,13 @@ function getTagTransitionName(tag: string) {
       line-height: 1;
     }
 
-    .tags-lede {
-      margin-top: 0.7rem;
-      font-size: 0.94rem;
-      line-height: 1.65;
-    }
-
     .tags-summary {
-      gap: 0.55rem 1.1rem;
-      margin-top: 1rem;
-    }
-
-    .tags-summary dt {
-      font-size: 0.62rem;
-    }
-
-    .tags-summary dd {
-      font-size: 1.25rem;
+      gap: 0 1.35rem;
+      margin-top: 0.75rem;
     }
 
     .tag-index {
-      grid-template-columns: 1fr;
-      margin-top: 1.45rem;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .tag-index__item {

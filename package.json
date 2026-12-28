@@ -20,6 +20,7 @@
     "report:content-health": "node scripts/check-content-health.js --write",
     "new:post": "node scripts/new-content.js post",
     "new:photo": "node scripts/new-content.js photo",
+    "check:ui": "node scripts/check-ui.mjs",
     "check:security": "npm audit --audit-level=moderate"
   },
   "dependencies": {
