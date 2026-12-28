@@ -101,8 +101,8 @@ function photoMeta(photo: typeof photographs[number]) {
   <section class="home-section home-section--notes">
     <div class="shell">
       <div class="home-section__head">
-        <h2>Legacy notes archive</h2>
-        <p>早年的 Rails、Docker、工具折腾与工程实践笔记，作为 archive 保留。</p>
+        <h2>Recent notes</h2>
+        <a href="/articles/" data-astro-prefetch>All notes</a>
       </div>
 
       <div class="legacy-list">
@@ -119,7 +119,7 @@ function photoMeta(photo: typeof photographs[number]) {
               </h3>
               <p>{post.data.description || post.data.subtitle}</p>
             </div>
-            <p class="legacy-row__tags">{post.data.tags?.slice(0, 2).join(' · ')}</p>
+            <p class="legacy-row__tags">{post.data.tags.filter((tag) => tag !== 'Notes').slice(0, 2).join(' · ')}</p>
           </article>
         ))}
       </div>
@@ -289,11 +289,13 @@ function photoMeta(photo: typeof photographs[number]) {
     line-height: 1.15;
   }
 
-  .home-section__head p {
-    max-width: 28rem;
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.8;
+  .home-section--notes .home-section__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .home-section--notes .home-section__head a {
+    min-height: 2.75rem;
   }
 
   .selected-grid {
@@ -371,9 +373,11 @@ function photoMeta(photo: typeof photographs[number]) {
 
   .legacy-row {
     display: grid;
-    gap: 0.75rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem 1rem;
     border-bottom: 1px solid var(--line);
     padding-block: 1.25rem;
+    overflow-wrap: anywhere;
   }
 
   .legacy-row time,
@@ -386,22 +390,42 @@ function photoMeta(photo: typeof photographs[number]) {
     font-variant-numeric: tabular-nums;
   }
 
+  .legacy-row__tags {
+    text-align: right;
+  }
+
   .legacy-row h3 {
     margin: 0;
-    font-family: var(--font-sans);
-    font-size: clamp(1.08rem, 2.5vw, 1.35rem);
-    line-height: 1.35;
+    font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .legacy-row h3 a {
     display: inline-flex;
-    min-height: 2rem;
+    min-height: 2.5rem;
+    max-width: 100%;
     align-items: center;
   }
 
   .legacy-row p {
-    margin: 0.3rem 0 0;
+    margin: 0;
     line-height: 1.65;
+  }
+
+  .legacy-row h3 + p {
+    margin-top: 0.3rem;
+  }
+
+  @media (max-width: 719px) {
+    .legacy-row > div {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .legacy-list {
+      margin-top: 1.25rem;
+    }
   }
 
   @media (min-width: 720px) {

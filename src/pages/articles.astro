@@ -25,12 +25,12 @@ const topTags = Array.from(tagCounts.entries())
 const shouldShowTopicLinks = topTags.length >= 3;
 ---
 
-<SpotlightLayout title="Legacy Notes Archive | Joey's Notes" description="早年的工程实践、工具折腾和技术笔记，作为长期 archive 保留。" lang="zh">
+<SpotlightLayout title="随便聊聊 | Joey's Notes" description="工程实践、工具折腾和一些不太正式的记录。" lang="zh">
   <ArticleLinkFeedback />
   <section class="section-gap articles-page">
     <div class="shell">
       <div class="hero-intro articles-hero">
-        <p class="eyebrow articles-kicker">Legacy Notes Archive</p>
+        <p class="eyebrow articles-kicker">Notes</p>
         <h1 class="articles-title">随便聊聊</h1>
         <p class="articles-lede">工程实践、工具折腾和一些不太正式的记录。</p>
 
@@ -38,7 +38,7 @@ const shouldShowTopicLinks = topTags.length >= 3;
           {shouldShowTopicLinks && topTags.map(([tag, count], index) => (
             <a
               href={`/tags/${encodeURIComponent(tag)}/`}
-              class:list={['articles-topic-link', { 'articles-topic-link--extra': index >= 4 }]}
+              class:list={['articles-topic-link', { 'articles-topic-link--extra': index >= 4, 'articles-topic-link--wide': index >= 6 }]}
               aria-label={`浏览 ${tag} 标签，共 ${count} 篇文章`}
               data-astro-prefetch
               data-article-link
@@ -62,7 +62,9 @@ const shouldShowTopicLinks = topTags.length >= 3;
                 <span data-article-link-label>{post.data.title}</span>
               </a>
             </h2>
-            <p class="entry-desc skeleton-text articles-entry-desc">{post.data.description || post.data.subtitle || '点击查看完整内容。'}</p>
+            {(post.data.description || post.data.subtitle) && (
+              <p class="entry-desc skeleton-text articles-entry-desc">{post.data.description || post.data.subtitle}</p>
+            )}
           </article>
         ))}
       </div>
@@ -72,29 +74,28 @@ const shouldShowTopicLinks = topTags.length >= 3;
 
 <style>
   .articles-page {
-    margin-top: clamp(2.8rem, 6vw, 5.2rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
   }
 
   .articles-hero {
-    width: min(52rem, 100%);
+    width: min(var(--content-max), 100%);
     text-align: left;
   }
 
   .articles-kicker {
-    display: block;
-    text-align: left;
+    color: var(--accent);
   }
 
   .articles-title {
-    margin-top: 1rem;
-    font-size: clamp(2.75rem, 5.6vw, 4.4rem);
-    line-height: 1.05;
+    margin-top: 0.65rem;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    line-height: 1.2;
     font-weight: 600;
   }
 
   .articles-lede {
     width: min(38rem, 100%);
-    margin: 1rem 0 0;
+    margin: 0.75rem 0 0;
     color: color-mix(in srgb, var(--muted) 88%, var(--text));
     font-size: clamp(0.98rem, 2.2vw, 1.08rem);
     line-height: 1.8;
@@ -104,13 +105,15 @@ const shouldShowTopicLinks = topTags.length >= 3;
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 0.5rem 1rem;
-    margin-top: 1.45rem;
+    gap: 0 1.2rem;
+    margin-top: 1rem;
   }
 
   .articles-topic-link {
     display: inline-flex;
-    min-height: 2rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     align-items: center;
     gap: 0.38rem;
     padding: 0.1rem 0;
@@ -125,26 +128,29 @@ const shouldShowTopicLinks = topTags.length >= 3;
     color: var(--text);
   }
 
-  .articles-topic-link:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--accent) 62%, transparent);
-    outline-offset: 3px;
-  }
-
   .articles-topic-count {
-    display: inline-flex;
-    min-width: 1.25rem;
-    height: 1.25rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    background: transparent;
     color: var(--muted);
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
   }
 
   .articles-stream {
-    margin-top: clamp(2.1rem, 4.5vw, 3rem);
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .articles-stream .entry-item {
+    padding-block: 1.5rem;
+  }
+
+  .articles-stream time {
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .articles-entry-title {
+    font-size: clamp(1.3rem, 2.1vw, 1.6rem);
+    line-height: 1.4;
   }
 
   .articles-entry-title,
@@ -154,12 +160,38 @@ const shouldShowTopicLinks = topTags.length >= 3;
 
   .articles-entry-title a {
     display: inline-flex;
-    min-height: 2rem;
+    max-width: 100%;
+    min-height: 2.5rem;
     align-items: center;
   }
 
   .articles-entry-desc {
+    margin-top: 0.35rem;
     color: color-mix(in srgb, var(--muted) 86%, var(--text));
+    line-height: 1.75;
+  }
+
+  @media (min-width: 768px) {
+    .articles-stream .entry-item {
+      display: grid;
+      grid-template-columns: 6rem minmax(0, 1fr);
+      column-gap: 1.5rem;
+      align-items: baseline;
+    }
+
+    .articles-entry-title {
+      margin-top: 0;
+    }
+
+    .articles-entry-desc {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .articles-topic-link--wide {
+      display: none;
+    }
   }
 
   @media (max-width: 640px) {
@@ -186,7 +218,6 @@ const shouldShowTopicLinks = topTags.length >= 3;
 
     .articles-topic-link {
       min-width: 0;
-      min-height: 2.5rem;
       padding-block: 0.25rem;
       font-size: 0.88rem;
     }
@@ -201,7 +232,19 @@ const shouldShowTopicLinks = topTags.length >= 3;
     }
 
     .articles-stream {
-      margin-top: 1.25rem;
+      margin-top: 0.85rem;
+    }
+
+    .articles-stream .entry-item {
+      padding-block: 1.25rem;
+    }
+
+    .articles-entry-title {
+      margin-top: 0.3rem;
+    }
+
+    .articles-entry-desc {
+      font-size: 0.95rem;
     }
   }
 </style>

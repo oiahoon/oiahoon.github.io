@@ -21,7 +21,7 @@ const skipLabel = lang === 'zh' ? '跳到主要内容' : 'Skip to main content';
   <div class={`min-h-screen w-full ${isPhotoArchive ? 'spotlight-layout--photo' : ''}`}>
     <a class="skip-link" href="#main-content">{skipLabel}</a>
     <SpotlightHeader lang={lang} />
-    <main id="main-content" class={isPhotoArchive ? 'pb-0' : 'pb-24'}>
+    <main id="main-content">
       <slot />
     </main>
     <SpotlightFooter lang={lang} />
