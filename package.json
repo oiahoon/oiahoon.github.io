@@ -23,7 +23,7 @@
     "check:security": "npm audit --audit-level=moderate"
   },
   "dependencies": {
-    "@astrojs/mdx": "^7.0.3",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
