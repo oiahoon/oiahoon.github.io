@@ -32,6 +32,8 @@ description: "5 个人每人少上一天班，和其中一个人一天班都不�
 
 一边深表赞同应该把节约下来的时间拿去睡觉，一边又生怕自己睡着了把机会给错过了。
 
+<img src="/images/posts/whose-time-does-ai-save/nap.webp" alt="电脑还开着，猫已经趴在键盘上睡着了，旁边摆着一只红闹钟。" width="1200" height="500" class="mx-auto w-full max-w-lg dark:invert dark:hue-rotate-180" decoding="async" />
+
 ## 没用过 AI 的人
 
 现在想起来，第一个问题里面这几种人很难分得清楚。
@@ -76,6 +78,8 @@ Boris Cherny 最近写了篇 [We are entering the software singularity](https://
 
 现在我走了，我的经验还可以留下来继续上班。
 
+<img src="/images/posts/whose-time-does-ai-save/headset.webp" alt="办公椅空着，红色耳麦挂在显示器上，屏幕上仍有通话的声波。" width="1200" height="500" class="mx-auto w-full max-w-lg dark:invert dark:hue-rotate-180" loading="lazy" decoding="async" />
+
 以前说到全球化，我觉得有一点挺奇妙的。一家美国公司想找个便宜点的客服，一个菲律宾人想在当地找份收入高一点的工作，这两件事情居然可以通过同一笔生意来实现。查了一下 [OECD 的报告](https://www.oecd.org/en/publications/oecd-economic-surveys-philippines-2026_f0e0c581-en/full-report/sustaining-growth-and-stability-amid-headwinds_a8f57a2c.html)，菲律宾整个 IT 和业务流程管理行业大概有 180 万人，客服只是其中的一部分。
 
 冯骥的想法是从 AI 创造的超额财富里拿出一部分，给每个人分红。我有个疑问，假设有一天前面那家美国公司用 AI 把这笔外包费省了，利润也留在了美国。就算美国政府愿意收一笔税拿出来给大家分，这个「大家」里面，包不包括那个菲律宾人？
@@ -113,6 +117,8 @@ Boris Cherny 最近写了篇 [We are entering the software singularity](https://
 直接把手机拿给人家看不就完了？确实是的。问题是我还在学日语，好不容易有个机会可以讲两句，你把我唯一会说的那两句都帮我说了，那我学来干啥？
 
 当然，如果还有两分钟就要开车了，麻烦你直接帮我说了，谢谢。
+
+<img src="/images/posts/whose-time-does-ai-save/coast.webp" alt="一列带着红色腰线的列车沿伊豆海岸驶向伊东，海面上飞过两只海鸥。" width="1200" height="512" class="mx-auto w-full max-w-lg dark:invert dark:hue-rotate-180" loading="lazy" decoding="async" />
 
 拍照也是，我一直想找个好用的工具，把一大堆照片里面同一个场景连着拍的几张给我找出来，放到一起。至于这几张里面我最喜欢哪一张，我倒是很想自己先选一下，再看看 AI 选的是哪一张，为什么。
 
