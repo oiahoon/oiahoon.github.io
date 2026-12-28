@@ -344,44 +344,6 @@
   .photo-grid a:hover {
     color: var(--accent);
   }
-
-  .text-skeleton-stack {
-    display: none;
-  }
-
-  .slow-network.content-pending .skeleton-text {
-    color: transparent !important;
-    border-radius: 0.35rem;
-    background: color-mix(in srgb, var(--line) 62%, transparent);
-  }
-
-  .slow-network.content-pending .skeleton-text > * {
-    visibility: hidden;
-  }
-
-  .slow-network.content-pending .text-content-block {
-    display: none;
-  }
-
-  .slow-network.content-pending .text-skeleton-stack {
-    display: grid;
-    gap: 0.7rem;
-    margin-top: 3rem;
-  }
-
-  .slow-network.content-pending .text-skeleton-stack span {
-    height: 0.95rem;
-    border-radius: 9999px;
-    background: color-mix(in srgb, var(--line) 66%, transparent);
-  }
-
-  .slow-network.content-pending .text-skeleton-stack span:nth-child(3n) {
-    width: 88%;
-  }
-
-  .slow-network.content-pending .text-skeleton-stack span:nth-child(4n) {
-    width: 74%;
-  }
 }
 
 /* Typography emits .prose in Tailwind's utilities layer. Keep the theme

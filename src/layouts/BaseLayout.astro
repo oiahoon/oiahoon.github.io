@@ -16,7 +16,7 @@ const { title, description, image, lang = 'zh', structuredData, themeMode = 'sys
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // Default description for better SEO
-const defaultDescription = "Joey Huang 的摄影作品、生活观察，以及一些早年的工程笔记。";
+const defaultDescription = "Joey Huang 的摄影作品，以及关于技术和生活的随笔。";
 const cleanTitle = String(title || '').trim();
 const seoTitle = cleanTitle && !['undefined', 'null'].includes(cleanTitle.toLowerCase())
   ? cleanTitle
@@ -33,7 +33,8 @@ const websiteStructuredData = Astro.url.pathname === '/' ? generateWebsiteStruct
 <!DOCTYPE html>
 <html
   lang={lang}
-  class="h-full antialiased"
+  class:list={['h-full antialiased', { dark: themeMode === 'locked-dark' }]}
+  data-theme={themeMode === 'locked-dark' ? 'dark' : undefined}
   data-theme-mode={themeMode}
   data-service-worker={import.meta.env.PROD ? 'enabled' : 'disabled'}
 >
@@ -87,32 +88,17 @@ const websiteStructuredData = Astro.url.pathname === '/' ? generateWebsiteStruct
   <ClientRouter />
   <script is:inline>
     (function () {
-      const storageKey = 'theme';
-      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      const mode = document.documentElement.dataset.themeMode || 'system';
-      const savedTheme = localStorage.getItem(storageKey);
-      const theme = mode === 'locked-dark'
-        ? 'dark'
-        : (savedTheme || (darkQuery.matches ? 'dark' : 'light'));
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.classList.toggle('dark', theme === 'dark');
-      document.querySelector('meta[name="theme-color"]')?.setAttribute(
-        'content',
-        theme === 'dark' ? '#11100e' : '#f7f3ec',
-      );
-
-      const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      if (!connection) return;
-
-      const slowNetwork =
-        connection.saveData === true ||
-        connection.effectiveType === 'slow-2g' ||
-        connection.effectiveType === '2g' ||
-        (typeof connection.downlink === 'number' && connection.downlink > 0 && connection.downlink < 1.2);
-
-      if (slowNetwork) {
-        document.documentElement.classList.add('slow-network', 'content-pending');
-      }
+      // Resolve the initial palette before paint, even when storage is unavailable.
+      const root = document.documentElement;
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = root.dataset.themeMode === 'locked-dark' ||
+        (choice === 'light' || choice === 'dark'
+          ? choice === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.theme = dark ? 'dark' : 'light';
+      root.classList.toggle('dark', dark);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#11100e' : '#f7f3ec');
     })();
   </script>
   
@@ -125,123 +111,81 @@ const websiteStructuredData = Astro.url.pathname === '/' ? generateWebsiteStruct
     <slot />
   </div>
   
-  <!-- Service Worker Registration -->
   <script>
-    (() => {
-      const storageKey = 'theme';
-      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    type Theme = 'light' | 'dark';
+    const asTheme = (value: string | null) => value === 'dark' || value === 'light' ? value : null;
+    let preference: Theme | null = null;
+    try { preference = asTheme(localStorage.getItem('theme')); } catch {}
 
-      function resolveTheme(mode = document.documentElement.dataset.themeMode || 'system') {
-        if (mode === 'locked-dark') return 'dark';
-        const savedTheme = localStorage.getItem(storageKey);
-        return savedTheme || (darkQuery.matches ? 'dark' : 'light');
+    function applyTheme() {
+      const root = document.documentElement;
+      const locked = root.dataset.themeMode === 'locked-dark';
+      const theme = locked ? 'dark' : preference ?? (systemDark.matches ? 'dark' : 'light');
+      const dark = theme === 'dark';
+      const zh = root.lang.toLowerCase().startsWith('zh');
+      root.dataset.theme = theme;
+      root.classList.toggle('dark', dark);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#11100e' : '#f7f3ec');
+
+      document.querySelectorAll('[data-theme-toggle-label]').forEach((node) => {
+        node.textContent = zh ? (dark ? '浅色' : '深色') : (dark ? 'Light' : 'Dark');
+      });
+      document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(dark));
+        button.setAttribute('aria-label', zh
+          ? (dark ? '切换到浅色主题' : '切换到深色主题')
+          : (dark ? 'Switch to light theme' : 'Switch to dark theme'));
+      });
+      document.querySelectorAll<HTMLElement>('[data-theme-reset]').forEach((button) => {
+        button.hidden = locked || !preference;
+      });
+    }
+
+    // Astro swaps the whole body. Keep one listener and persist only explicit choices.
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element) || document.documentElement.dataset.themeMode === 'locked-dark') return;
+      const control = event.target.closest('[data-theme-toggle], [data-theme-reset]');
+      if (!control) return;
+      preference = control.hasAttribute('data-theme-reset')
+        ? null
+        : (document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      try {
+        if (preference) localStorage.setItem('theme', preference);
+        else localStorage.removeItem('theme');
+      } catch {
+        // In private contexts the choice still lasts through in-page navigation.
       }
-
-      function updateThemeUi(theme) {
-        const isChinese = document.documentElement.lang.toLowerCase().startsWith('zh');
-        const labels = isChinese
-          ? {
-              light: '浅色',
-              dark: '深色',
-              switchToLight: '切换到浅色主题',
-              switchToDark: '切换到深色主题',
-            }
-          : {
-              light: 'Light',
-              dark: 'Dark',
-              switchToLight: 'Switch to light theme',
-              switchToDark: 'Switch to dark theme',
-            };
-
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-        if ((document.documentElement.dataset.themeMode || 'system') !== 'locked-dark') {
-          localStorage.setItem(storageKey, theme);
-        }
-        if (themeColorMeta) {
-          themeColorMeta.setAttribute('content', theme === 'dark' ? '#11100e' : '#f7f3ec');
-        }
-        document.querySelectorAll('[data-theme-toggle-label]').forEach((node) => {
-          node.textContent = theme === 'dark' ? labels.light : labels.dark;
-        });
-        document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-          button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-          button.setAttribute('aria-label', theme === 'dark' ? labels.switchToLight : labels.switchToDark);
-        });
-      }
-
-      function currentTheme() {
-        return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-      }
-
-      function bindThemeToggles() {
-        document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-          if (button.dataset.themeBound === 'true') return;
-          button.dataset.themeBound = 'true';
-          button.addEventListener('click', () => {
-            if ((document.documentElement.dataset.themeMode || 'system') === 'locked-dark') return;
-            updateThemeUi(currentTheme() === 'dark' ? 'light' : 'dark');
-          });
-        });
-
-        updateThemeUi(resolveTheme());
-      }
-
-      bindThemeToggles();
-      document.addEventListener('astro:after-swap', () => updateThemeUi(resolveTheme()));
-      document.addEventListener('astro:page-load', bindThemeToggles);
-    })();
+      applyTheme();
+    });
+    systemDark.addEventListener('change', applyTheme);
+    window.addEventListener('storage', (event) => {
+      if (event.key !== 'theme' && event.key !== null) return;
+      preference = asTheme(event.newValue);
+      applyTheme();
+    });
+    document.addEventListener('astro:after-swap', applyTheme);
+    applyTheme();
 
     const shouldRegisterServiceWorker = document.documentElement.dataset.serviceWorker === 'enabled';
 
-    if (!shouldRegisterServiceWorker && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations?.().then((registrations) => {
-        registrations.forEach((registration) => registration.unregister());
-      });
-      window.addEventListener('load', () => {
-        document.documentElement.classList.remove('content-pending');
-      });
-    } else if ('serviceWorker' in navigator) {
-      let refreshing = false;
-
-      window.addEventListener('load', () => {
-        document.documentElement.classList.remove('content-pending');
-
-        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
-          .then((registration) => {
-            // Periodically check for new service worker after deployments.
-            setInterval(() => {
-              registration.update();
-            }, 60 * 60 * 1000);
-
-            if (registration.waiting) {
-              registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-            }
-
-            registration.addEventListener('updatefound', () => {
-              const newWorker = registration.installing;
-              newWorker?.addEventListener('statechange', () => {
-                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                  newWorker.postMessage({ type: 'SKIP_WAITING' });
-                }
-              });
+    if ('serviceWorker' in navigator) {
+      if (!shouldRegisterServiceWorker) {
+        navigator.serviceWorker.getRegistrations().then((registrations) => {
+          registrations.forEach((registration) => registration.unregister());
+        });
+      } else {
+        // The worker calls skipWaiting/claim. Do not reload the reader's current page.
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
+            .then((registration) => {
+              setInterval(() => registration.update().catch(() => {}), 60 * 60 * 1000);
+            })
+            .catch(() => {
+              // The site also works without the offline cache.
             });
-
-            navigator.serviceWorker.addEventListener('controllerchange', () => {
-              if (refreshing) return;
-              refreshing = true;
-              window.location.reload();
-            });
-          })
-          .catch(() => {
-            // Service worker registration failure should not block page usage.
-          });
-      });
-    } else {
-      window.addEventListener('load', () => {
-        document.documentElement.classList.remove('content-pending');
-      });
+        }, { once: true });
+      }
     }
   </script>
 

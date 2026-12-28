@@ -1,4 +1,6 @@
 ---
+import { resolveResponsiveSrcSet } from '../utils/responsive-images';
+
 export interface Props {
   src: string;
   alt: string;
@@ -12,6 +14,7 @@ export interface Props {
   style?: string;
   fetchpriority?: 'high' | 'low' | 'auto';
   srcset?: string;
+  widths?: number[];
 }
 
 const {
@@ -27,6 +30,7 @@ const {
   style,
   fetchpriority,
   srcset,
+  widths,
 } = Astro.props;
 
 function resolveLowResSource(imageSrc: string) {
@@ -60,35 +64,7 @@ function resolveLowResSource(imageSrc: string) {
 
 const placeholderSrc = lowSrc || resolveLowResSource(src);
 
-function resolveResponsiveSrcSet(imageSrc: string) {
-  try {
-    const parsed = new URL(imageSrc);
-    const widths = [480, 768, 1200, 1600];
-
-    if (parsed.hostname.includes('images.unsplash.com')) {
-      return widths.map((candidateWidth) => {
-        const candidate = new URL(parsed);
-        candidate.searchParams.set('w', String(candidateWidth));
-        candidate.searchParams.set('q', candidateWidth <= 768 ? '76' : '80');
-        candidate.searchParams.set('auto', 'format');
-        candidate.searchParams.set('fit', 'max');
-        return `${candidate.toString()} ${candidateWidth}w`;
-      }).join(', ');
-    }
-
-    if (parsed.hostname.includes('res.cloudinary.com') && imageSrc.includes('/upload/')) {
-      return widths.map((candidateWidth) => (
-        `${imageSrc.replace('/upload/', `/upload/f_auto,q_auto,w_${candidateWidth}/`)} ${candidateWidth}w`
-      )).join(', ');
-    }
-  } catch {
-    // Local assets and unrecognized remote sources use the original URL.
-  }
-
-  return undefined;
-}
-
-const responsiveSrcSet = srcset || resolveResponsiveSrcSet(src);
+const responsiveSrcSet = srcset || resolveResponsiveSrcSet(src, widths);
 ---
 
 <span class={`progressive-image ${className}`} data-progressive-image>
@@ -105,7 +81,8 @@ const responsiveSrcSet = srcset || resolveResponsiveSrcSet(src);
     height={height}
     style={style}
     fetchpriority={fetchpriority}
-    onload="this.closest('[data-progressive-image]')?.classList.add('is-loaded')"
+    onload="this.parentElement.dataset.state='loaded'"
+    onerror="this.parentElement.dataset.state='error'"
   />
 </span>
 
@@ -133,23 +110,26 @@ const responsiveSrcSet = srcset || resolveResponsiveSrcSet(src);
     transition: opacity var(--duration-base) var(--ease-standard);
   }
 
+  /* Keep the real image above its placeholder even without load handlers. */
   .progressive-image__high {
+    position: relative;
+  }
+
+  .progressive-image[data-state] .progressive-image__low {
     opacity: 0;
-    transition: opacity var(--duration-base) var(--ease-standard);
+  }
+
+  .progressive-image[data-state="error"] .progressive-image__high {
+    color: var(--text);
+    background-color: var(--surface);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+    padding: 0.6rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .progressive-image__low,
-    .progressive-image__high {
+    .progressive-image__low {
       transition: none;
     }
-  }
-
-  .progressive-image.is-loaded .progressive-image__high {
-    opacity: 1;
-  }
-
-  .progressive-image.is-loaded .progressive-image__low {
-    opacity: 0;
   }
 </style>

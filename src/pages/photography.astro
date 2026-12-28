@@ -59,12 +59,13 @@ function filterGroups(photo: typeof sorted[number]) {
   ].filter(Boolean).join(' ').toLowerCase();
 
   const groups = new Set<string>(['all']);
-  if (haystack.includes('cafe') || haystack.includes('coffee') || haystack.includes('bakery') || haystack.includes('咖啡')) groups.add('cafe');
-  if (haystack.includes('street') || haystack.includes('road') || haystack.includes('taxi') || haystack.includes('motorcycle') || haystack.includes('cyclist') || haystack.includes('街')) groups.add('street');
-  if (haystack.includes('train') || haystack.includes('taxi') || haystack.includes('road') || haystack.includes('车厢') || haystack.includes('出租车')) groups.add('transit');
-  if (haystack.includes('harbour') || haystack.includes('skyline') || haystack.includes('boat') || haystack.includes('海') || haystack.includes('港')) groups.add('harbour');
-  if (haystack.includes('tree') || haystack.includes('canopy') || haystack.includes('flowers') || haystack.includes('树') || haystack.includes('花')) groups.add('trees');
-  if (haystack.includes('noritsu') || haystack.includes('film') || haystack.includes('胶片')) groups.add('film');
+  // Keep English terms distinct (street vs tree, Fujifilm vs film).
+  if (/\b(?:cafes?|coffee|bakery)\b|咖啡/.test(haystack)) groups.add('cafe');
+  if (/\b(?:streets?|roads?|taxis?|motorcycles?|cyclists?)\b|街/.test(haystack)) groups.add('street');
+  if (/\b(?:transit|trains?|taxis?|roads?)\b|车厢|出租车/.test(haystack)) groups.add('transit');
+  if (/\b(?:harbou?rs?|skyline|boats?)\b|海|港/.test(haystack)) groups.add('harbour');
+  if (/\b(?:trees?|canopy)\b|树/.test(haystack)) groups.add('trees');
+  if (/\b(?:noritsu|film)\b|胶片/.test(haystack)) groups.add('film');
 
   return [...groups].join(' ');
 }
@@ -537,6 +538,18 @@ function filterGroups(photo: typeof sorted[number]) {
       display: none;
     }
 
+    .year-index:not(:has(:focus-visible)) {
+      mask-image: linear-gradient(to right, transparent, black var(--fade-left, 0px), black calc(100% - var(--fade-right, 0px)), transparent);
+    }
+
+    .year-index[data-more-left] {
+      --fade-left: 1.5rem;
+    }
+
+    .year-index[data-more-right] {
+      --fade-right: 1.5rem;
+    }
+
     .year-index a {
       flex: 0 0 auto;
       min-height: 2.75rem;
@@ -670,6 +683,13 @@ function filterGroups(photo: typeof sorted[number]) {
       pushArchiveUrl(url);
     }
 
+    function syncYearEdges() {
+      if (!yearIndex) return;
+      const { scrollLeft, scrollWidth, clientWidth } = yearIndex;
+      yearIndex.toggleAttribute('data-more-left', scrollLeft > 1);
+      yearIndex.toggleAttribute('data-more-right', scrollWidth - clientWidth - scrollLeft > 1);
+    }
+
     function setActiveYear(year, reveal = true) {
       if (!year) return;
 
@@ -751,6 +771,7 @@ function filterGroups(photo: typeof sorted[number]) {
       });
 
       if (emptyState) emptyState.hidden = visibleCount !== 0;
+      syncYearEdges();
     }
 
     function jumpToYear(year, behavior) {
@@ -803,10 +824,12 @@ function filterGroups(photo: typeof sorted[number]) {
     });
 
     window.addEventListener('scroll', scheduleYearSync, { passive: true, signal: controller.signal });
+    yearIndex?.addEventListener('scroll', syncYearEdges, { passive: true, signal: controller.signal });
+    window.addEventListener('resize', syncYearEdges, { passive: true, signal: controller.signal });
     window.addEventListener('resize', scheduleYearSync, { passive: true, signal: controller.signal });
     window.addEventListener('popstate', (event) => restoreFromUrl(event.state?.scrollY, event.state?.photoArchiveReturnTop), { signal: controller.signal });
     window.addEventListener('hashchange', () => {
-      if (location.hash.startsWith('#year-')) restoreFromUrl();
+      if (location.hash.startsWith('#year-')) restoreFromUrl(null, history.state?.photoArchiveReturnTop);
     }, { signal: controller.signal });
     document.addEventListener('astro:before-preparation', (event) => {
       if (event.navigationType === 'push' && event.sourceElement?.closest('.contact-card')) {
