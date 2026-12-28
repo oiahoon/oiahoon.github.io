@@ -430,8 +430,6 @@
   padding: 0.08em 0.3em;
   font-size: 0.88em;
   font-weight: 500;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
   hyphens: none;
 }
 
