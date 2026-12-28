@@ -30,19 +30,13 @@ const { title, subtitle, author, date, slug, tags, header_img, description, lang
 const copy = lang === 'zh'
   ? {
       backToArchive: '返回文章归档',
-      details: '文章信息',
-      filed: '标签',
-      archive: '归档',
-      notes: '文章',
+      filed: '文章标签',
       notesArchive: '文章归档',
       allTags: '所有标签',
     }
   : {
       backToArchive: 'Back to notes archive',
-      details: 'Article details',
-      filed: 'Filed',
-      archive: 'Archive',
-      notes: 'Notes',
+      filed: 'Article tags',
       notesArchive: 'Notes archive',
       allTags: 'All tags',
     };
@@ -93,86 +87,65 @@ const structuredData = generateBlogPostStructuredData({
       <span data-reading-progress></span>
     </div>
 
-    <article class="section-gap article-page" data-article-page>
-      <div class="shell">
-        <div class="article-layout">
-          <div class="reading-narrow article-primary">
-            <a href="/articles/" class="article-back-link text-sm muted" data-astro-prefetch data-article-link><UiIcon name="arrowLeft" size={14} /> <span data-article-link-label>{copy.backToArchive}</span></a>
-
-            <header class="mt-8 border-b pb-10" style="border-color: var(--line);">
-              <p class="entry-meta skeleton-text">
-                <UiIcon name="calendar" size={13} />
-                <span>
-                  <time datetime={date.toISOString()}>
-                    {date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
-                  </time>
-                  · {author}
-                </span>
-              </p>
-              <h1
-                class="mt-4 text-4xl font-semibold leading-[1.15] sm:text-5xl skeleton-text"
-                style={slug ? `view-transition-name: article-title-${slug};` : undefined}
-              >
-                {title}
-              </h1>
-              {subtitle && <p class="mt-5 text-lg leading-8 muted skeleton-text">{subtitle}</p>}
-            </header>
+    <article class="shell article-page" data-article-page>
+      <div class="reading-narrow">
+        <header class="article-header">
+          <div class="article-byline">
+            <a href="/articles/" class="article-link muted" data-astro-prefetch data-article-link>
+              <UiIcon name="arrowLeft" size={14} />
+              <span data-article-link-label>{copy.backToArchive}</span>
+            </a>
+            <p class="entry-meta skeleton-text">
+              <time datetime={date.toISOString()}>
+                {date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </time>
+              <span aria-hidden="true">·</span>
+              {author}
+            </p>
           </div>
+          <h1
+            class="skeleton-text"
+            style={slug ? `view-transition-name: article-title-${slug};` : undefined}
+          >
+            {fallbackTitle}
+          </h1>
+          {subtitle && <p class="article-subtitle skeleton-text">{subtitle}</p>}
+        </header>
 
-          <aside class="article-marginalia" aria-label={copy.details}>
-            <dl>
-              {tags.length > 0 && (
-                <div>
-                  <dt>{copy.filed}</dt>
-                  <dd>{tags.slice(0, 2).join(' / ')}</dd>
-                </div>
-              )}
-              <div>
-                <dt>{copy.archive}</dt>
-                <dd><a href="/articles/" data-astro-prefetch data-article-link><span data-article-link-label>{copy.notes}</span></a></dd>
-              </div>
-            </dl>
-          </aside>
-
-          <div class="reading-narrow article-content">
-            <div class="text-skeleton-stack" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-            </div>
-
-            <div class="prose prose-lg mt-12 text-content-block" data-article-content>
-              <slot />
-            </div>
-
-            {tags.length > 0 && (
-              <footer class="mt-14 border-t pt-6" style="border-color: var(--line);">
-                <div class="article-tag-list">
-                  {tags.map((tag) => (
-                    <a href={`/tags/${encodeURIComponent(tag)}/`} class="article-tag-link muted" data-astro-prefetch data-article-link>
-                      <UiIcon name="tag" size={12} />
-                      <span data-article-link-label>{tag}</span>
-                    </a>
-                  ))}
-                </div>
-              </footer>
-            )}
-
-            <div class="mt-8 flex items-center justify-between border-t pt-6 text-sm" style="border-color: var(--line);">
-              <a href="/articles/" class="article-back-link muted" data-astro-prefetch data-article-link><UiIcon name="article" size={14} /> <span data-article-link-label>{copy.notesArchive}</span></a>
-              <a href="/tags/" class="article-back-link muted" data-astro-prefetch data-article-link><UiIcon name="tag" size={14} /> <span data-article-link-label>{copy.allTags}</span></a>
-            </div>
-          </div>
+        <div class="text-skeleton-stack" aria-hidden="true">
+          {Array.from({ length: 8 }, () => <span />)}
         </div>
+
+        <div class="prose prose-lg text-content-block" data-article-content>
+          <slot />
+        </div>
+
+        <footer class="article-footer">
+          {tags.length > 0 && (
+            <nav class="article-tags" aria-label={copy.filed}>
+              {tags.map((tag) => (
+                <a href={`/tags/${encodeURIComponent(tag)}/`} class="article-link muted" data-astro-prefetch data-article-link>
+                  <UiIcon name="tag" size={12} />
+                  <span data-article-link-label>{tag}</span>
+                </a>
+              ))}
+            </nav>
+          )}
+          <div class="article-navigation">
+            <a href="/articles/" class="article-link muted" data-astro-prefetch data-article-link>
+              <UiIcon name="arrowLeft" size={14} />
+              <span data-article-link-label>{copy.notesArchive}</span>
+            </a>
+            <a href="/tags/" class="article-link muted" data-astro-prefetch data-article-link>
+              <span data-article-link-label>{copy.allTags}</span>
+              <UiIcon name="arrowRight" size={14} />
+            </a>
+          </div>
+        </footer>
       </div>
     </article>
     <style>
@@ -196,177 +169,76 @@ const structuredData = generateBlogPostStructuredData({
       background: color-mix(in srgb, var(--accent) 62%, transparent);
     }
 
-    .article-layout {
-      display: grid;
-      gap: 1.8rem;
-      min-width: 0;
-    }
-
-    .article-primary,
-    .article-content {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .article-primary header,
-    .article-content .prose {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .article-primary h1,
-    .article-primary p,
-    .article-content {
+    .article-page {
+      margin-top: clamp(1rem, 4vw, 3.5rem);
       overflow-wrap: anywhere;
     }
 
-    .article-primary h1 {
-      text-wrap: balance;
+    .article-header {
+      margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+      padding-bottom: clamp(1.35rem, 3vw, 2rem);
+      border-bottom: 1px solid var(--line);
     }
 
-    .article-primary header > p:not(.entry-meta),
-    .article-content .prose {
+    .article-byline,
+    .article-navigation,
+    .article-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 1.1rem;
+      font-size: 0.875rem;
+    }
+
+    .article-byline,
+    .article-navigation {
+      justify-content: space-between;
+    }
+
+    .article-byline .entry-meta {
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .article-header h1 {
+      margin-top: clamp(0.85rem, 2vw, 1.5rem);
+      font-size: clamp(1.9rem, 1.45rem + 1.7vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.26;
+    }
+
+    .article-subtitle {
+      margin-top: 0.85rem;
+      color: color-mix(in srgb, var(--muted) 85%, var(--text));
+      font-size: clamp(1rem, 0.92rem + 0.25vw, 1.125rem);
+      line-height: 1.75;
       text-wrap: pretty;
     }
 
-    .article-content .prose {
-      font-size: clamp(1.05rem, 1.2vw, 1.125rem);
-      line-height: 1.9;
-    }
-
-    .article-marginalia {
-      display: none;
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .article-marginalia dl {
-      display: grid;
-      gap: 1rem;
-      margin: 0;
-    }
-
-    .article-marginalia div,
-    .article-marginalia dt,
-    .article-marginalia dd {
-      margin: 0;
-    }
-
-    .article-marginalia dt {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .article-marginalia dd {
-      margin-top: 0.3rem;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      color: color-mix(in srgb, var(--text) 86%, var(--muted));
-      overflow-wrap: anywhere;
-    }
-
-    .article-marginalia a {
+    .article-link {
       display: inline-flex;
-      min-height: 2rem;
       align-items: center;
+      gap: 0.42rem;
+      min-height: 2.75rem;
       text-decoration: none;
     }
 
-    .article-back-link,
-    .article-tag-link {
-      display: inline-flex;
-      min-width: 2rem;
-      min-height: 2rem;
-      align-items: center;
-      gap: 0.4rem;
+    .article-link :global(.ui-icon) {
+      color: color-mix(in srgb, var(--accent) 65%, var(--muted));
     }
 
-    .article-back-link :global(.ui-icon),
-    .article-tag-link :global(.ui-icon) {
-      color: color-mix(in srgb, var(--accent) 64%, var(--muted));
-      opacity: 0.68;
+    .article-footer {
+      margin-top: clamp(2.5rem, 6vw, 4rem);
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
     }
 
-    .article-tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem 1rem;
-      font-size: 0.86rem;
-    }
-
-    .article-tag-link {
-      text-decoration: none;
-    }
-
-    .article-back-link:focus-visible,
-    .article-tag-link:focus-visible {
-      outline: 2px solid color-mix(in srgb, var(--accent) 58%, transparent);
-      outline-offset: 3px;
-      border-radius: 0.35rem;
-    }
-
-    @media (max-width: 640px) {
-      .article-page {
-        margin-top: 1.85rem;
-      }
-
-      .article-layout {
-        gap: 1.1rem;
-      }
-
-      .article-primary header {
-        margin-top: 1.35rem;
-        padding-bottom: 1.7rem;
-      }
-
-      .article-primary h1 {
-        margin-top: 1rem;
-        font-size: clamp(1.95rem, 8vw, 2.25rem);
-        line-height: 1.16;
-      }
-
-      .article-primary header > p:not(.entry-meta) {
-        margin-top: 1rem;
-        font-size: 1rem;
-        line-height: 1.7;
-      }
-
-      .article-content .prose {
-        margin-top: 1.3rem;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .article-layout {
-        grid-template-columns: minmax(8rem, 12rem) minmax(0, var(--reading-max));
-        justify-content: center;
-        column-gap: clamp(2rem, 5vw, 4rem);
-      }
-
-      .article-primary,
-      .article-content {
-        grid-column: 2;
-      }
-
-      .article-marginalia {
-        display: block;
-        position: sticky;
-        top: 2rem;
-        grid-column: 1;
-        grid-row: 1 / span 2;
-        align-self: start;
-        margin-top: 5.3rem;
-        border-right: 1px solid var(--line);
-        padding-right: 1.2rem;
-      }
+    .article-tags {
+      margin-bottom: 0.8rem;
     }
   </style>
   <script>
-    (() => {
+    document.addEventListener('astro:page-load', () => {
       const progress = document.querySelector('[data-reading-progress]');
       const content = document.querySelector('[data-article-content]');
       if (!(progress instanceof HTMLElement) || !(content instanceof HTMLElement)) return;
@@ -395,7 +267,7 @@ const structuredData = generateBlogPostStructuredData({
       window.addEventListener('scroll', scheduleUpdate, { passive: true, signal: controller.signal });
       window.addEventListener('resize', scheduleUpdate, { signal: controller.signal });
       document.addEventListener('astro:before-swap', () => controller.abort(), { once: true, signal: controller.signal });
-    })();
+    });
   </script>
 </SpotlightLayout>
 )}
