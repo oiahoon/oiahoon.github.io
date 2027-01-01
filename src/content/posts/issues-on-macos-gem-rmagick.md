@@ -3,6 +3,7 @@ title: Mac下安装rmagick遇到的问题
 subtitle: 新版macOS和新版的imagemagick呈现出一种互不相容的态势。
 author: 黄药师
 date: 2018-04-28T00:00:00.000Z
+updated: 2027-01-01
 tags:
   - Notes
   - rails
@@ -175,4 +176,4 @@ description: 新版macOS和新版的imagemagick呈现出一种互不相容的态
 
 7. 尝试往图片上写中文乱码
   字体的原因，除了需要安装 **上一步** 里面那个扩展，还需要下载中文字体，放在可以访问的路径，最终代码差不多这样，给背景图上加上了图片和文字：  
-  ![](https://ws1.sinaimg.cn/large/006tNc79gy1fqshntqoqfj30bq0j4795.jpg)
+  <img src="/images/posts/issues-on-macos-gem-rmagick/composite.jpg" alt="RMagick 在山崖照片上叠加头像和中英文文字的效果" width="422" height="688" class="mx-auto" loading="lazy" decoding="async" />

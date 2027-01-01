@@ -3,6 +3,7 @@ title: '[初闻道]在mac上安装docker，及docker-compose'
 subtitle: 初闻道系列之二，装好docker好搞事。
 author: 黄药师
 date: 2018-03-25T00:31:30.000Z
+updated: 2027-01-01
 tags:
   - Docker
   - Mac
@@ -44,23 +45,23 @@ Password:          # 输入 macOS 密码
 ==> Moving App 'Docker.app' to '/Applications/Docker.app'.
 🍺  docker was successfully installed!
 ```
-在载入 Docker app 后，点击 Next，可能会询问你的 macOS 登陆密码，你输入即可。之后会弹出一个 Docker 运行的提示窗口，状态栏上也有有个小鲸鱼的图标（![](https://ws2.sinaimg.cn/large/006tKfTcgy1fpnqyej3taj300u00lwec.jpg)）。
+在载入 Docker app 后，点击 Next，可能会询问你的 macOS 登陆密码，你输入即可。之后会弹出一个 Docker 运行的提示窗口，状态栏上也有有个小鲸鱼的图标（<img src="/images/posts/install-docker-on-mac/whale.jpg" alt="Docker 菜单栏鲸鱼图标" width="30" height="21" style="display: inline-block; margin: 0; vertical-align: middle; border-radius: 0" decoding="async" />）。
 
 ----
 
-###手动下载安装
+### 手动下载安装
 如果需要手动下载，请点击以下链接下载 [Stable](https://download.docker.com/mac/stable/Docker.dmg) 或 [Edge](https://download.docker.com/mac/edge/Docker.dmg) 版本的 Docker for Mac。  
 双击下载的 .dmg 文件，然后将鲸鱼图标拖拽到 Application 文件夹即可。  
-![](https://ws2.sinaimg.cn/large/006tKfTcly1fpnr1f9lylj30jg09wt9g.jpg)
+<img src="/images/posts/install-docker-on-mac/drag-to-applications.jpg" alt="将 Docker 拖到 Applications 文件夹的安装窗口" width="700" height="356" class="mx-auto" loading="lazy" decoding="async" />
 从应用中找到 Docker 图标并点击运行， 或者呼出Alfred输入`docker`回车。可能会询问 macOS 的登陆密码，输入即可。
 
-![](https://ws2.sinaimg.cn/large/006tKfTcly1fpnr1xt92bj30xw09s0wi.jpg)
+<img src="/images/posts/install-docker-on-mac/alfred.jpg" alt="在 Alfred 中输入 docker 后找到 Docker.app" width="1220" height="352" class="mx-auto" loading="lazy" decoding="async" />
 
 点击状态栏的图标可以得到操作菜单。
-![](https://ws1.sinaimg.cn/large/006tKfTcgy1fpnr4oaj5mj30fa0iudk7.jpg)
+<img src="/images/posts/install-docker-on-mac/menu.jpg" alt="菜单栏的 Docker 菜单显示 Docker is running" width="550" height="678" class="mx-auto" loading="lazy" decoding="async" />
 
 第一次点击图标，可能会看到这个安装成功的界面，点击 "Got it!" 可以关闭这个窗口。
-![](https://ws2.sinaimg.cn/large/006tKfTcgy1fpnr5m8oxfj308o0kmt9y.jpg)
+<img src="/images/posts/install-docker-on-mac/welcome.jpg" alt="Docker 首次启动成功的提示窗口，底部有 Got it! 按钮" width="312" height="742" class="mx-auto" loading="lazy" decoding="async" />
 
 > 这里有个小提示：
 > 自己注册一个 docker 的账号，然后在小鲸鱼菜单里面登录
@@ -92,7 +93,7 @@ $ docker run -d -p 80:80 --name webserver nginx
 > 参数的含义和用法参考网上的文档
 
 服务运行后，可以访问 [http://localhost](http://localhost)，如果看到了 "Welcome to nginx!"，就说明 Docker for Mac 安装成功了。
-![](https://ws3.sinaimg.cn/large/006tKfTcgy1fpnrjws8loj312q0ki421.jpg)
+<img src="/images/posts/install-docker-on-mac/nginx.jpg" alt="浏览器访问 localhost 后显示 Welcome to nginx!" width="1394" height="738" class="mx-auto" loading="lazy" decoding="async" />
 
 要停止 Nginx 服务器并删除执行下面的命令：
 ```powershell

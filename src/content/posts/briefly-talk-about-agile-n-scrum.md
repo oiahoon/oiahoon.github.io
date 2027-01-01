@@ -3,6 +3,7 @@ title: 浅谈敏捷开发和Scrum
 subtitle: 根据前两天的一次presentation总结而述
 author: 黄药师
 date: 2018-04-10T00:00:00.000Z
+updated: 2027-01-01
 tags:
   - Notes
   - Agile
@@ -79,8 +80,10 @@ Scrum“角色”–无规矩不成方圆
 
 ## Scrum 的流程
 ---
-![Scrum 的流程](https://ws3.sinaimg.cn/large/006tNc79gy1fq98h1ru1tj30pp0f2dhe.jpg)
+<img src="/images/posts/briefly-talk-about-agile-n-scrum/scrum-flow.jpg" alt="Scrum 开发模型，从产品待办列表、四周迭代到评审和发布" width="925" height="542" class="mx-auto" loading="lazy" decoding="async" />
+
 引用一张图，结合上面的名词解释：
+
 1. 我们首先需要确定一个 Product Backlog（按优先顺序排列的一个产品需求列表），这个是由 Product Owner 负责的；
 
 2. 正式开始一个 sprint 开始之前，产品、研发、测试需要一同开一次 sprint planning meeting，共同讨论本次 sprint 的功能点，需求讨论或技术讨论；成员预估需求所需开发时间；团队输出是否满足需求，排入 sprint backlog；
