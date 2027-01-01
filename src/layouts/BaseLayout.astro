@@ -52,8 +52,12 @@ const websiteStructuredData = Astro.url.pathname === '/' ? generateWebsiteStruct
   <link rel="alternate" type="application/rss+xml" title="Joey's Notes" href="/rss.xml" />
   {Astro.props.markdown && <link rel="alternate" type="text/markdown" href={Astro.props.markdown} />}
   {Astro.url.pathname === '/' && <link rel="alternate" type="application/json" href="/archive.json" title="作品目录" />}
-  {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
-  {import.meta.env.PUBLIC_BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_SITE_VERIFICATION} />}
+  {Astro.url.pathname === '/' && (
+    <>
+      <meta name="google-site-verification" content="uh_vZr2vWtzjflrSPcQe-Snnre3jdOusjxwYpL5oWqo" />
+      <meta name="msvalidate.01" content="89F7B7B88E20B54DA6203AAFA3C74ED7" />
+    </>
+  )}
   
   <title>{seoTitle}</title>
   <meta name="description" content={seoDescription} />
