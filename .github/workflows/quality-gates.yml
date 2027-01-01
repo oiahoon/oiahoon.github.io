@@ -28,5 +28,8 @@ jobs:
       - name: Build and verify docs baseline
         run: npm run check:docs-baseline
 
+      - name: Check public archive and metadata
+        run: npm run check:archive
+
       - name: Check content health
         run: npm run check:content-health

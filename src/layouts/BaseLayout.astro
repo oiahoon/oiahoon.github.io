@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import { generateWebsiteStructuredData } from '../utils/seo';
+import { authorFor, person, generateWebsiteStructuredData } from '../utils/seo';
 
 export interface Props {
   title: string;
@@ -9,6 +9,8 @@ export interface Props {
   image?: string;
   lang?: 'zh' | 'en';
   structuredData?: string;
+  author?: string;
+  markdown?: string;
   themeMode?: 'system' | 'locked-dark';
 }
 
@@ -47,15 +49,20 @@ const websiteStructuredData = Astro.url.pathname === '/' ? generateWebsiteStruct
   <link rel="apple-touch-icon" href="/icons/512.png" />
   
   <link rel="canonical" href={canonicalURL} />
+  <link rel="alternate" type="application/rss+xml" title="Joey's Notes" href="/rss.xml" />
+  {Astro.props.markdown && <link rel="alternate" type="text/markdown" href={Astro.props.markdown} />}
+  {Astro.url.pathname === '/' && <link rel="alternate" type="application/json" href="/archive.json" title="作品目录" />}
+  {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
+  {import.meta.env.PUBLIC_BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_SITE_VERIFICATION} />}
   
   <title>{seoTitle}</title>
   <meta name="description" content={seoDescription} />
   <meta name="generator" content={Astro.generator} />
-  <meta name="author" content="Joey" />
-  <meta name="robots" content="index, follow" />
+  <meta name="author" content={authorFor(Astro.props.author || person.name).name} />
+  <meta name="robots" content={Astro.url.pathname === '/offline/' ? 'noindex, follow' : 'index, follow'} />
   
   <!-- Open Graph -->
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={Astro.props.author && themeMode !== 'locked-dark' ? 'article' : 'website'} />
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:title" content={seoTitle} />
   <meta property="og:description" content={seoDescription} />

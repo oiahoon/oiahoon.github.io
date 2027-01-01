@@ -5,6 +5,7 @@ import UiIcon from '../components/UiIcon.astro';
 import { resolveResponsiveSrcSet } from '../utils/responsive-images';
 
 export interface Props {
+  structuredData: string;
   slug?: string;
   title?: string;
   subtitle?: string;
@@ -102,7 +103,7 @@ const navigation = [
 ] as const;
 ---
 
-<BaseLayout title={`${fallbackTitle} | Joey's Notes`} description={description || subtitle || fallbackTitle} image={cover} lang={lang} themeMode="locked-dark">
+<BaseLayout structuredData={Astro.props.structuredData} author={Astro.props.author} title={`${fallbackTitle} | Joey's Notes`} description={description || subtitle || fallbackTitle} image={cover} lang={lang} themeMode="locked-dark">
   <article
     class="photo-page"
     id="top"

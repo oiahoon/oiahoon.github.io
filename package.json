@@ -20,6 +20,8 @@
     "report:content-health": "node scripts/check-content-health.js --write",
     "new:post": "node scripts/new-content.js post",
     "new:photo": "node scripts/new-content.js photo",
+    "check:archive": "node scripts/check-archive.mjs",
+    "backup:private": "npm run build && npm run check:archive && node scripts/private-snapshot.mjs",
     "check:ui": "node scripts/check-ui.mjs",
     "check:security": "npm audit --audit-level=moderate"
   },

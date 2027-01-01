@@ -1,8 +1,10 @@
 ---
 import SpotlightLayout from '../layouts/SpotlightLayout.astro';
+import { jsonLD, person } from '../utils/seo';
+const profile = jsonLD({ '@type': 'ProfilePage', url: person.url, mainEntity: person });
 ---
 
-<SpotlightLayout title="About | Joey's Notes" description="Joey Huang - software engineer by trade, photographer by curiosity.">
+<SpotlightLayout structuredData={profile} title="About | Joey's Notes" description="Joey Huang - software engineer by trade, photographer by curiosity.">
   <section class="about-page">
     <div class="shell about-grid">
       <div class="about-main">
@@ -21,7 +23,7 @@ import SpotlightLayout from '../layouts/SpotlightLayout.astro';
           </section>
           <section class="about-row">
             <h2>Elsewhere</h2>
-            <p><a href="https://github.com/oiahoon" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://weibo.com/desiver" target="_blank" rel="noopener noreferrer">Weibo</a> · <a href="/rss.xml">RSS</a> · <a href="mailto:4296411@qq.com">Email</a></p>
+            <p><a href="/timeline/">时间线</a> · <a href="https://github.com/oiahoon" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://weibo.com/desiver" target="_blank" rel="noopener noreferrer">Weibo</a> · <a href="/rss.xml">RSS</a> · <a href="mailto:4296411@qq.com">Email</a></p>
           </section>
         </div>
       </div>

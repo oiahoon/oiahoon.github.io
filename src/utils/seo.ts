@@ -1,73 +1,58 @@
-export interface BlogPostStructuredData {
-  title: string;
-  description?: string;
-  author: string;
-  date: Date;
-  image?: string;
-  url: string;
-  tags?: string[];
-  type?: 'article' | 'photography';
+import type { CollectionEntry } from 'astro:content';
+
+export const site = 'https://notes.miaowu.org/';
+export const absolute = (path: string) => new URL(path, site).href;
+export const person = {
+  '@type': 'Person',
+  '@id': absolute('/about/#joey'),
+  name: 'Joey Huang',
+  alternateName: ['黄药师', 'Joey', 'oiahoon'],
+  url: absolute('/about/'),
+  image: absolute('/img/avatar-joey.jpg'),
+  sameAs: ['https://github.com/oiahoon', 'https://unsplash.com/@onice', 'https://weibo.com/desiver'],
+};
+
+export function authorFor(name: string) {
+  return [person.name, ...person.alternateName].includes(name) ? person : { '@type': 'Person', name };
 }
 
-export function generateBlogPostStructuredData(data: BlogPostStructuredData) {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": data.type === 'photography' ? "Photograph" : "BlogPosting",
-    "headline": data.title,
-    "description": data.description || data.title,
-    "author": {
-      "@type": "Person",
-      "name": data.author,
-      "url": "https://notes.miaowu.org/about"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Joey's Notes",
-      "url": "https://notes.miaowu.org",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://notes.miaowu.org/icons/512.png"
-      }
-    },
-    "datePublished": data.date.toISOString(),
-    "dateModified": data.date.toISOString(),
-    "url": data.url,
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": data.url
-    }
-  };
-
-  if (data.image) {
-    structuredData["image"] = {
-      "@type": "ImageObject",
-      "url": data.image.startsWith('http') ? data.image : `https://notes.miaowu.org${data.image}`
-    };
-  }
-
-  if (data.tags && data.tags.length > 0) {
-    structuredData["keywords"] = data.tags.join(", ");
-  }
-
-  return JSON.stringify(structuredData);
-}
+// Escape HTML delimiters before embedding JSON inside a script element.
+export const jsonLD = (data: object) => JSON.stringify({
+  '@context': 'https://schema.org', ...data,
+}).replaceAll('<', '\\u003c');
 
 export function generateWebsiteStructuredData() {
-  return JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Joey's Notes",
-    "description": "Joey Huang 的摄影作品，以及关于技术和生活的随笔。",
-    "url": "https://notes.miaowu.org",
-    "author": {
-      "@type": "Person",
-      "name": "Joey",
-      "url": "https://notes.miaowu.org/about"
-    },
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://notes.miaowu.org/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+  return jsonLD({
+    '@type': 'WebSite', '@id': absolute('/#website'), name: "Joey's Notes",
+    description: 'Joey Huang 的摄影作品，以及关于技术和生活的随笔。',
+    url: site, author: person,
+  });
+}
+
+export function recordedLocation(location?: string) {
+  return location && !['Unsplash Archive', '拍摄地未记录'].includes(location) ? location : undefined;
+}
+
+type Post = CollectionEntry<'posts'>['data'];
+export function generateBlogPostStructuredData(data: Pick<Post, 'author' | 'date' | 'tags' | 'lang'> &
+  Partial<Post> & { title: string; url: string; image?: string }) {
+  const photo = data.type === 'photography';
+  const author = authorFor(data.author);
+  const location = photo && recordedLocation(data.location);
+  const image = photo ? data.gallery?.map(item => ({
+    '@type': 'ImageObject', contentUrl: absolute(item.src), caption: item.caption || item.alt,
+    creator: author, creditText: data.unsplash?.photographer || data.author,
+  })) : data.image ? absolute(data.image) : undefined;
+
+  return jsonLD({
+    '@type': photo ? 'Photograph' : 'BlogPosting',
+    '@id': data.url + (photo ? '#photograph' : '#article'),
+    url: data.url, mainEntityOfPage: data.url, inLanguage: data.lang,
+    name: data.title, headline: data.title, description: data.description || data.title,
+    author, creator: photo ? author : undefined,
+    publisher: { '@type': 'Organization', name: "Joey's Notes", url: site, logo: absolute('/icons/512.png') },
+    datePublished: data.date.toISOString(), dateModified: data.updated?.toISOString(),
+    keywords: data.tags, image, sameAs: data.unsplash?.photoUrl,
+    contentLocation: location ? { '@type': 'Place', name: location } : undefined,
   });
 }

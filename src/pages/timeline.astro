@@ -1,0 +1,83 @@
+---
+import SpotlightLayout from '../layouts/SpotlightLayout.astro';
+import { featured, permalink, publicPosts } from '../utils/archive';
+import { absolute, jsonLD, person } from '../utils/seo';
+
+const posts = await publicPosts();
+const groups = featured(posts);
+const years = Map.groupBy(posts, p => p.data.date.getUTCFullYear());
+const picks = new Set(groups.flatMap(group => group.posts.map(p => p.id)));
+const timeline = Array.from(years, ([year, works]) => ({
+  year,
+  notes: works.filter(p => p.data.type === 'article'),
+  photos: works.filter(p => p.data.type === 'photography'),
+}));
+const structuredData = jsonLD({
+  '@type': 'CollectionPage', name: '时间线', url: absolute('/timeline/'), author: person,
+  hasPart: posts.filter(p => picks.has(p.id) || p.data.type === 'article')
+    .map(p => ({ '@type': 'WebPage', name: p.data.title, url: absolute(permalink(p.id)) })),
+});
+---
+<SpotlightLayout title="时间线 | Joey's Notes" description="按年份翻看黄药师的文章、随笔与摄影作品。" structuredData={structuredData}>
+  <div class="shell section-gap">
+    <div class="reading-narrow timeline">
+      <p class="eyebrow">Timeline</p>
+      <h1>时间线</h1>
+      <nav aria-label="按主题阅读">
+        {groups.filter(group => group.posts.every(p => p.data.type === 'article')).map(group => (
+          <section>
+            <h2>{group.title}</h2>
+            <ol>
+              {group.posts.map(p => <li><a href={permalink(p.id)}>{p.data.title}</a></li>)}
+            </ol>
+          </section>
+        ))}
+      </nav>
+      {timeline.map(({year, notes, photos}) => (
+        <section class="year" id={`year-${year}`}>
+          <header>
+            <h2>{year}</h2>
+            {photos.length > 0 && <a href={`/photography/#year-${year}`}>摄影 · {photos.length} 组</a>}
+          </header>
+          {notes.map(p => (
+            <a class="note" href={permalink(p.id)}>
+              <time datetime={p.data.date.toISOString()}>{p.data.date.toISOString().slice(5,10).replace('-', '.')}</time>
+              <span>{p.data.title}</span>
+            </a>
+          ))}
+          {photos.some(p => picks.has(p.id)) && (
+            <div class="works">
+              {photos.filter(p => picks.has(p.id)).map(p => (
+                <a href={permalink(p.id)}>{p.data.title}</a>
+              ))}
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
+  </div>
+</SpotlightLayout>
+
+<style>
+  .eyebrow { color: var(--accent); }
+  h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin-block: .4rem 2rem; }
+  nav { margin-bottom: 3rem; }
+  nav section, .note { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
+  nav section + section { margin-top: 1.3rem; }
+  nav h2, header a, time, .works { font: .92rem/1.8 var(--font-sans); color: var(--muted); }
+  nav h2 { padding-top: .25rem; }
+  a { display: inline-block; padding-block: .25rem; line-height: 1.7; }
+  a:hover, a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+  .year { padding-block: 1.3rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+  header { display: flex; justify-content: space-between; align-items: baseline; }
+  header h2 { font: 1.8rem/1.4 var(--font-serif); }
+  .note { padding-block: .5rem; }
+  header + .note { margin-top: .7rem; }
+  time { font-variant-numeric: tabular-nums; }
+  .works { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .65rem; }
+  @media (max-width: 600px) {
+    nav section { display: block; }
+    nav h2 { color: var(--accent); margin-bottom: .35rem; }
+    .note { grid-template-columns: 3rem 1fr; }
+  }
+</style>

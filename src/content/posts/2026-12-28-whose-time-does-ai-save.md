@@ -3,6 +3,7 @@ title: "AI 节约下来的时间，算谁的？"
 subtitle: "看了冯骥和 Boris Cherny 的几篇文章，顺便说说我自己是怎么用 AI 的"
 author: 黄药师
 date: 2026-12-28T00:00:00.000Z
+updated: 2027-01-01
 tags:
   - Notes
   - AI
@@ -12,7 +13,7 @@ draft: false
 description: "5 个人每人少上一天班，和其中一个人一天班都不用上了，节约下来的时间倒是一样多。"
 ---
 
-翻了一下以前的博客，2018 年 4 月份我写过这么一句话。
+翻了一下以前的博客，[2018 年 4 月份](/posts/briefly-talk-about-agile-n-scrum/)我写过这么一句话。
 
 > 人的本性都是敏捷的，谁都不想浪费宝贵的时间。
 

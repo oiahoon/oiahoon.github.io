@@ -7,10 +7,12 @@ import ArticleLinkFeedback from '../components/ArticleLinkFeedback.astro';
 import UiIcon from '../components/UiIcon.astro';
 
 export interface Props {
+  markdown?: string;
   title: string;
   subtitle?: string;
   author: string;
   date: Date;
+  updated?: Date;
   slug?: string;
   tags: string[];
   header_img?: string;
@@ -50,8 +52,9 @@ const fallbackTitle = title || (type === 'photography'
 // Keep the end of an essay quiet unless there is a specific follow-up to offer.
 const readingPairs: Record<string, string> = {
   '2026-12-28-before-moving-to-the-us': '2026-12-28-whose-time-does-ai-save',
-  '2026-12-28-whose-time-does-ai-save': '2026-05-01-spec-driven-development-for-ai',
+  '2026-12-28-whose-time-does-ai-save': '2026-12-31-will-i-be-an-exception',
   '2026-05-01-spec-driven-development-for-ai': '2026-05-01-agentic-coding-context-system',
+  'briefly-talk-about-agile-n-scrum': '2026-12-28-whose-time-does-ai-save',
   'install-docker-on-mac': 'docker-clean-up-commands',
 };
 const nextSlug = type === 'article' && slug ? readingPairs[slug] : undefined;
@@ -64,7 +67,9 @@ const structuredData = generateBlogPostStructuredData({
   description: description || subtitle || fallbackTitle,
   author,
   date,
-  image: previewImage,
+  updated: Astro.props.updated,
+  lang, gallery, location, unsplash,
+  image: previewImage || undefined,
   url: postUrl,
   tags,
   type,
@@ -73,6 +78,7 @@ const structuredData = generateBlogPostStructuredData({
 
 {type === 'photography' ? (
   <PhotographyLayout
+    structuredData={structuredData}
     title={title}
     subtitle={subtitle}
     author={author}
@@ -94,7 +100,7 @@ const structuredData = generateBlogPostStructuredData({
     <slot />
   </PhotographyLayout>
 ) : (
-  <SpotlightLayout title={`${fallbackTitle} | Joey's Notes`} description={description || subtitle || fallbackTitle} image={previewImage || undefined} lang={lang} structuredData={structuredData}>
+  <SpotlightLayout title={`${fallbackTitle} | Joey's Notes`} description={description || subtitle || fallbackTitle} image={previewImage || undefined} lang={lang} structuredData={structuredData} markdown={Astro.props.markdown} author={author}>
     <ArticleLinkFeedback />
     <div class="reading-progress" aria-hidden="true">
       <span data-reading-progress></span>

@@ -2,7 +2,7 @@
 
 **Project:** Joey's Notes - Modern Astro Blog  
 **Status:** Active / Improving  
-**Last Updated:** 2026-12-31
+**Last Updated:** 2027-01-01
 
 ## Current Baseline (Source of Truth)
 
@@ -12,9 +12,9 @@ This document is the single baseline entry for current project status. Metrics b
 
 | Metric | Current Value | Verified By | Date |
 |---|---:|---|---|
-| Build Time | 3.90s | `npm run build` | 2026-12-31 |
-| Pages Generated | 339 | `npm run build` | 2026-12-31 |
-| Build Result | Success | `npm run build` | 2026-12-31 |
+| Build Time | 1.06s | `npm run build` | 2027-01-01 |
+| Pages Generated | 340 | `npm run build` | 2027-01-01 |
+| Build Result | Success | `npm run build` | 2027-01-01 |
 
 ### Verification Command
 
@@ -37,6 +37,7 @@ npm run build
 - **[Phase 3 Progress](phase3-progress.md)** - historical optimization/deployment record (2025-10)
 
 ### Feature and Operation Docs
+- [Public archive and private backup](archive.md)
 - **[Photography Feature Implementation](photography-feature-implementation.md)**
 - **[Content Management Guide](content-management-guide.md)**
 - **[Publishing Workflow](publishing-workflow.md)**

@@ -9,6 +9,7 @@ const postsCollection = defineCollection({
     subtitle: z.string().optional(),
     author: z.string().default('Joey'),
     date: z.date(),
+    updated: z.date().optional(),
     tags: z.array(z.string()).default([]),
     lang: z.enum(['zh', 'en']).default('zh'),
     header_img: z.string().optional(),
@@ -37,6 +38,9 @@ const postsCollection = defineCollection({
       photographer: z.string().min(1),
     }).optional(),
   }).superRefine((data, ctx) => {
+    if (data.updated && data.updated < data.date) {
+      ctx.addIssue({ code: 'custom', path: ['updated'], message: 'Update predates publication' });
+    }
     if (data.draft || data.type !== 'photography') return;
 
     const invalidText = new Set(['undefined', 'null', 'untitled', '未命名作品']);

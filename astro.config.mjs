@@ -1,9 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// https://astro.build/config
+let updates;
 export default defineConfig({
   site: 'https://notes.miaowu.org',
   prefetch: {
@@ -13,13 +14,14 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      changefreq: 'weekly',
-      priority: 0.7,
-      lastmod: new Date(),
-      entryLimit: 10000,
-      customPages: [
-        'https://notes.miaowu.org/about'
-      ]
+      filter: url => new URL(url).pathname !== '/offline/',
+      serialize(item) {
+        // A deployment is not an editorial update. Omit dates we can't substantiate.
+        updates ??= new Map(JSON.parse(readFileSync('dist/archive.json', 'utf8')).items
+          .filter(post => post.updated).map(post => [post.url, post.updated]));
+        const updated = updates.get(item.url);
+        return updated ? { ...item, lastmod: updated } : item;
+      }
     })
   ],
   markdown: {
