@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169351-e6b17757384a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-02-19-photography-ju7yszuie6a/905bcbfcc3c3/1600.webp"
+    color: "#474241"
     alt: "一只猫戴着红围巾走进阳光里。"
     caption: "一只猫戴着红围巾走进阳光里。"
     width: 3888

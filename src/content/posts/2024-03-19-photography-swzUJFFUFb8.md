@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1710848725219-c621ef0055f2?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2024-03-19-photography-swzujffufb8/35584d7450fd/1600.webp"
+    color: "#4f4f4f"
     alt: "a couple of people walking down a sidewalk"
     caption: "a couple of people walking down a sidewalk."
     width: 3106

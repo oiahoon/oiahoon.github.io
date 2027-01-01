@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169458-45b5123566eb?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-10-01-photography-g3r_zwhsv8y/d1fba17becbe/1600.webp"
+    color: "#5a5b57"
     alt: "两辆黄色出租车在路口，旁边停着公交车。"
     caption: "两辆黄色出租车在路口，旁边停着公交车。"
     width: 4600

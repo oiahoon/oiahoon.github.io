@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254399-c6676756688a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2021-11-20-photography-mcddwxx41eu/0888c25f9802/1600.webp"
+    color: "#212220"
     alt: "黑漆漆的屋里，楼梯口亮着。"
     caption: "黑漆漆的屋里，楼梯口亮着。"
     width: 3089

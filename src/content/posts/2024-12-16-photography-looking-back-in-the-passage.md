@@ -6,7 +6,8 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892574-bba60b153df7?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-16-photography-looking-back-in-the-passage/d8b905b64189/1600.webp"
+    color: "#312e2b"
     alt: "一名女子在有斜光的通道里回望，身后还有几名行人。"
     caption: "走到通道里，她回头看了一眼。"
     width: 3888

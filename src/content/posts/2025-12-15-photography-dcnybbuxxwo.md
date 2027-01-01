@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169344-bc7a8c9ffa4b?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-12-15-photography-dcnybbuxxwo/0208031e3965/1600.webp"
+    color: "#5a5650"
     alt: "从高处看，有人沿着两排树中间的路骑车。"
     caption: "从高处看，有人沿着两排树中间的路骑车。"
     width: 3888

@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987408-09916823f0ef?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-17-photography-ieh2dvxz_jk/6c27e37673dc/1600.webp"
+    color: "#292624"
     alt: "有人从拱门下走过，外面的树叶已经黄了。"
     caption: "有人从拱门下走过，外面的树叶已经黄了。"
     width: 3888

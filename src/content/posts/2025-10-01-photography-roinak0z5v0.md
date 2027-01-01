@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987407-bb4acb3af156?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-10-01-photography-roinak0z5v0/c886cb4a8f22/1600.webp"
+    color: "#818181"
     alt: "街角冒起一股白汽，有人正走过斑马线。"
     caption: "街角冒起一股白汽，有人正走过斑马线。"
     width: 3050

@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077651-6a52f1d90535?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-09-27-photography--gj4odkc_nw/1efa2fca86b3/1600.webp"
+    color: "#48463a"
     alt: "几头牛散在山坡下，旁边就是湖。"
     caption: "几头牛散在山坡下，旁边就是湖。"
     width: 3888

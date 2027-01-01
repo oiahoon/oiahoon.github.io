@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1642262211243-437cedda04b3?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-15-photography-ybcf_lodrnm/3b116f9b817b/1600.webp"
+    color: "#666d76"
     alt: "a woman standing on a pier feeding seagulls"
     caption: "Seagull and Girl."
     width: 6000

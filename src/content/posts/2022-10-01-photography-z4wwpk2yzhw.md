@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254364-90c14b60d7c0?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2022-10-01-photography-z4wwpk2yzhw/af36785585a9/1600.webp"
+    color: "#928d85"
     alt: "桥前面的水面上，有个人划着桨。"
     caption: "桥前面的水面上，有个人划着桨。"
     width: 4600

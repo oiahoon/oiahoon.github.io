@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077641-1a4fe47cb8d0?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-21-photography-vehuxilarj0/d5596c3185ff/1600.webp"
+    color: "#4e4e4f"
     alt: "天快黑了，有人骑车经过桥面。"
     caption: "天快黑了，有人骑车经过桥面。"
     width: 3888

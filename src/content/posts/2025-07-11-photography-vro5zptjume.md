@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077622-aca5474f092f?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-07-11-photography-vro5zptjume/099f740d410f/1600.webp"
+    color: "#a5a7b5"
     alt: "海边有座白色鸟居，海浪和走动的人拍成了虚影。"
     caption: "海边有座白色鸟居，海浪和走动的人拍成了虚影。"
     width: 3888

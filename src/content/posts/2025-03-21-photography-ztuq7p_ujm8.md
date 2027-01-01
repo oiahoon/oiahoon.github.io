@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077629-3f9f25e20b8c?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-21-photography-ztuq7p_ujm8/bb849098fc8e/1600.webp"
+    color: "#75605d"
     alt: "有只鹿站在面馆门口，朝店里看。"
     caption: "有只鹿站在面馆门口，朝店里看。"
     width: 3888

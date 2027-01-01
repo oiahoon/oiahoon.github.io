@@ -50,6 +50,7 @@ function firstImage(post: typeof posts[number]) {
                 <a href={`/posts/${post.id}/`} class="tag-entry__media" data-astro-prefetch aria-label={`查看摄影作品 ${post.data.title}`}>
                   <ProgressiveImage
                     src={image.src}
+                    color={image.color}
                     alt={image.alt || post.data.title || 'Photograph'}
                     class="tag-entry__image"
                     loading="lazy"

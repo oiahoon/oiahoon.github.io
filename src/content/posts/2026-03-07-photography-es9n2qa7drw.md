@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169398-30793ecdbdae?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-03-07-photography-es9n2qa7drw/8470e60d6401/1600.webp"
+    color: "#4b4f4c"
     alt: "雾很大，草后面只能看见一点树影。"
     caption: "雾很大，草后面只能看见一点树影。"
     width: 3888

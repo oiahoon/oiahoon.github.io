@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1593965415096-76ac548e9523?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-07-05-photography-imnzfhgebbu/e1782c4b6a22/1600.webp"
+    color: "#3b3835"
     alt: "sliced of bread on white ceramic plate beside drinking glass and fork and knife"
     caption: "sliced of bread on white ceramic plate beside drinking glass and fork and knife."
     width: 6000

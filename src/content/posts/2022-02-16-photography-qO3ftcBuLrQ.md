@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1644977469002-d9ed86f250fb?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-02-16-photography-qo3ftcbulrq/92df7b456eb2/1600.webp"
+    color: "#616765"
     alt: "a panda bear sitting in the middle of a forest"
     caption: "a panda bear sitting in the middle of a forest."
     width: 5444

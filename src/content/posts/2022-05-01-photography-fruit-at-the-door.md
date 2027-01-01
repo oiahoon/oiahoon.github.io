@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892567-bab4f762eead?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2022-05-01-photography-fruit-at-the-door/441d879d3d4b/1600.webp"
+    color: "#777371"
     alt: "两个人在门边处理和品尝果子，一只黑狗从果箱前经过。"
     caption: "两个人坐在门口吃果子，一只黑狗从跟前走过。"
     width: 3637

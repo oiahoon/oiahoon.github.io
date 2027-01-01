@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892569-245470252722?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-01-photography-deer-at-the-crosswalk/8590365c9b34/1600.webp"
+    color: "#918d89"
     alt: "一只鹿踏进斑马线，蓝衣骑车人从路口横穿。"
     caption: "一只鹿走上斑马线，后面有人骑车经过。"
     width: 4600

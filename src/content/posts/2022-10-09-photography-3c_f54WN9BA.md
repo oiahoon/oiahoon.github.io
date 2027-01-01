@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1665278317152-82dc3b1b8c4a?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-10-09-photography-3c_f54wn9ba/1e0c34efbeeb/1600.webp"
+    color: "#798f9b"
     alt: "a man fishing on a rock"
     caption: "a man fishing on a rock."
     width: 4824

@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077632-901d08a82010?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-10-01-photography-qvc7oie7yny/7f35c8cc11cb/1600.webp"
+    color: "#a2a098"
     alt: "金门大桥下面，一只海鸥站在栏杆上。"
     caption: "金门大桥下面，一只海鸥站在栏杆上。"
     width: 4600

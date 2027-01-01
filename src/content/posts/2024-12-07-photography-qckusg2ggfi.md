@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987407-0c2cb8ec3572?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-07-photography-qckusg2ggfi/62f3c0ef988d/1600.webp"
+    color: "#5d626a"
     alt: "雾天，有人穿着红外套沿江跑步。"
     caption: "雾天，有人穿着红外套沿江跑步。"
     width: 3888

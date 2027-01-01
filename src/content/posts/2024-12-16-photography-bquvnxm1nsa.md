@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987400-d0f431ce7a68?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-16-photography-bquvnxm1nsa/b785bb0c3e87/1600.webp"
+    color: "#462d24"
     alt: "彩色窗格下面的红墙上有个人影。"
     caption: "彩色窗格下面的红墙上有个人影。"
     width: 3888

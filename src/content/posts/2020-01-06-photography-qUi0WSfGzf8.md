@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1578330393096-a01ffb3b227c?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-01-06-photography-qui0wsfgzf8/2b925ad5939d/1600.webp"
+    color: "#5b4a35"
     alt: "person holding black smartphone taking photo of statue"
     caption: "person holding black smartphone taking photo of statue."
     width: 6720

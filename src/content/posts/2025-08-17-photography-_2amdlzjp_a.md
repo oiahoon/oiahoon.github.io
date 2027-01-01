@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077669-02d2ce849125?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-08-17-photography-_2amdlzjp_a/d489c393df71/1600.webp"
+    color: "#38495a"
     alt: "猫从蓝色门边探出头和一只爪子。"
     caption: "猫从蓝色门边探出头和一只爪子。"
     width: 3888

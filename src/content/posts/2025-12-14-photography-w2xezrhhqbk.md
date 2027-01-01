@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169586-1016568697b6?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-12-14-photography-w2xezrhhqbk/ffbdc674cb50/1600.webp"
+    color: "#443c35"
     alt: "一只鸟贴着池塘水面飞过去。"
     caption: "一只鸟贴着池塘水面飞过去。"
     width: 3888

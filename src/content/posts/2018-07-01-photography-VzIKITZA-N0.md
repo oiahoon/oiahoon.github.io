@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1530447416112-3cc6b05008e8?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-07-01-photography-vzikitza-n0/2a945070be18/1600.webp"
+    color: "#172b2f"
     alt: "blue cluster flower"
     caption: "blue cluster flower."
     width: 6720

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1641570211014-eaa563918978?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-07-photography-562xrgdu27k/2c026162e546/1600.webp"
+    color: "#77633e"
     alt: "a woman standing at a counter in a coffee shop"
     caption: "a woman standing at a counter in a coffee shop."
     width: 3637

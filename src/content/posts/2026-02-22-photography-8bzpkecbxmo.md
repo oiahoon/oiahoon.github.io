@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169368-3f3cc03f557a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-02-22-photography-8bzpkecbxmo/5d34e845644b/1600.webp"
+    color: "#2d404d"
     alt: "墙边并排放着几把蓝色塑料椅。"
     caption: "墙边并排放着几把蓝色塑料椅。"
     width: 3888

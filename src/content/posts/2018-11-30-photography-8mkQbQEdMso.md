@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1543592433-b7c33dde3c28?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-11-30-photography-8mkqbqedmso/f952440f41bd/1600.webp"
+    color: "#454b2e"
     alt: "brown shoe lot"
     caption: "brown shoe lot."
     width: 4868

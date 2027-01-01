@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254340-f923fba24dd0?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-25-photography-ndpgh7x5vu8/357613d2d8ec/1600.webp"
+    color: "#868c85"
     alt: "有人穿着雨衣骑车，地上的积水映出车影。"
     caption: "有人穿着雨衣骑车，地上的积水映出车影。"
     width: 4600

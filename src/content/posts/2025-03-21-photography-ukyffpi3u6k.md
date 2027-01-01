@@ -7,7 +7,8 @@ tags:
   - "Transit"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077653-6cafec1e0d3a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-21-photography-ukyffpi3u6k/c4f0f337f302/1600.webp"
+    color: "#2d2a29"
     alt: "从车厢里往外看，门边的扶手刚好入镜。"
     caption: "从车厢里往外看，门边的扶手刚好入镜。"
     width: 3888

@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892610-098a2aeb4ec2?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2021-11-01-photography-under-the-blue-tent/9dd7bf395b9a/1600.webp"
+    color: "#515c6f"
     alt: "蓝色帐篷下的工作人员穿着防护服，戴口罩的人站在棚边。"
     caption: "蓝色帐篷下，有人在工作，旁边还有人在等。"
     width: 3637

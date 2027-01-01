@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077642-f6e989654bfd?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-01-29-photography-t8jbemxhh84/e962f555bc5e/1600.webp"
+    color: "#201d1a"
     alt: "树下摆着几张红色和蓝色的桌椅。"
     caption: "树下摆着几张红色和蓝色的桌椅。"
     width: 3888

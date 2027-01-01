@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987511-fc9bc2de7478?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-10-12-photography-l-unhy35ihk/020a8c403077/1600.webp"
+    color: "#61453f"
     alt: "后备厢里放着几筐水果。"
     caption: "后备厢里放着几筐水果。"
     width: 3888

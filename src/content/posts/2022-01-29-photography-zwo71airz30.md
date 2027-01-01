@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254336-e7dffc1de0f9?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2022-01-29-photography-zwo71airz30/7bd3ae95ea55/1600.webp"
+    color: "#474c51"
     alt: "一条空旷的公路上，远处只有一个骑车的人。"
     caption: "一条空旷的公路上，远处只有一个骑车的人。"
     width: 4600

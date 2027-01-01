@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1516415540765-16cae6532672?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-01-20-photography-6iswttiafdu/a4c7f7991799/1600.webp"
+    color: "#706855"
     alt: "dry plant leaf"
     caption: "dry plant leaf."
     width: 5184

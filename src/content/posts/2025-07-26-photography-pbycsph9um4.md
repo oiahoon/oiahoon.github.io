@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077644-1619aa159b6d?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-07-26-photography-pbycsph9um4/2d24693620f9/1600.webp"
+    color: "#354f12"
     alt: "从低处往上拍，太阳照透了几片荷叶。"
     caption: "从低处往上拍，太阳照透了几片荷叶。"
     width: 3888

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1530456570179-9c5d26a596b9?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-07-01-photography-i6ebqawrn50/29ed1034c501/1600.webp"
+    color: "#b4b6b8"
     alt: "a blurry photo of a subway train passing by"
     caption: "a blurry photo of a subway train passing by."
     width: 6628

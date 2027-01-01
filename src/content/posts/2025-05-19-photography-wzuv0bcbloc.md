@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254342-be0f6f5a848a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-05-19-photography-wzuv0bcbloc/650ebfc2f235/1600.webp"
+    color: "#989a9d"
     alt: "几个人在退了潮的岸边走，影子落在滩上。"
     caption: "几个人在退了潮的岸边走，影子落在滩上。"
     width: 4600

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1641570167132-ddc749b9d117?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-07-photography-jqoi9eszdjs/895ccc2bf231/1600.webp"
+    color: "#6e5f53"
     alt: "a shot glass sitting on top of a white table"
     caption: "a shot glass sitting on top of a white table."
     width: 3637

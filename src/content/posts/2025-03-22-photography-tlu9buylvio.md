@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077621-f2ed3d3f29d7?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-22-photography-tlu9buylvio/138a80c63dc9/1600.webp"
+    color: "#423e3d"
     alt: "有人坐在咖啡馆窗边看书。"
     caption: "有人坐在咖啡馆窗边看书。"
     width: 3888

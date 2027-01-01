@@ -7,12 +7,12 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1710398654458-c26b8f7ad7e6?ixid=M3w4MjA3NjB8MHwxfGFsbHx8fHx8fHx8fDE3NjEyNjE1Njh8&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80
+  - src: "/photos/works/2024-03-14-photography-uingbcmkfbq/ecfc222b6366/1600.webp"
+    color: "#595755"
     alt: 黑色摩托车从写有 Stockholm 的店铺橱窗前快速驶过
     caption: 机车的速度把人和车轮拉成一团暗影，橱窗里的灯和瑞典旗还清楚地停在原处。
-    width: 1200
-    height: 800
+    width: 5952
+    height: 3968
 camera:
   model: 'Leica Camera AG, LEICA M (Typ 262)'
 location: Hong Kong

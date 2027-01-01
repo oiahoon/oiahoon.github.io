@@ -1,3 +1,4 @@
+import { photoUrl } from './responsive-images';
 import type { CollectionEntry } from 'astro:content';
 
 export const site = 'https://notes.miaowu.org/';
@@ -40,7 +41,7 @@ export function generateBlogPostStructuredData(data: Pick<Post, 'author' | 'date
   const author = authorFor(data.author);
   const location = photo && recordedLocation(data.location);
   const image = photo ? data.gallery?.map(item => ({
-    '@type': 'ImageObject', contentUrl: absolute(item.src), caption: item.caption || item.alt,
+    '@type': 'ImageObject', contentUrl: absolute(photoUrl(item.src)), caption: item.caption || item.alt,
     creator: author, creditText: data.unsplash?.photographer || data.author,
   })) : data.image ? absolute(data.image) : undefined;
 

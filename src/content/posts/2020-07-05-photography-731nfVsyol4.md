@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1593964462368-1955c8596053?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-07-05-photography-731nfvsyol4/8a6c73ff93f9/1600.webp"
+    color: "#4c3f2f"
     alt: "brown and white mushrooms on brown wooden round plate"
     caption: "brown and white mushrooms on brown wooden round plate."
     width: 6000

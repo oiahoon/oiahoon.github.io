@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1621954930300-53d192ab5fd3?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2021-05-25-photography-__mdlplesy0/6391c622a00f/1600.webp"
+    color: "#0b080b"
     alt: "green and purple led light"
     caption: "green and purple led light."
     width: 4000

@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-let updates;
+let works;
 export default defineConfig({
   site: 'https://notes.miaowu.org',
   prefetch: {
@@ -17,10 +17,12 @@ export default defineConfig({
       filter: url => new URL(url).pathname !== '/offline/',
       serialize(item) {
         // A deployment is not an editorial update. Omit dates we can't substantiate.
-        updates ??= new Map(JSON.parse(readFileSync('dist/archive.json', 'utf8')).items
-          .filter(post => post.updated).map(post => [post.url, post.updated]));
-        const updated = updates.get(item.url);
-        return updated ? { ...item, lastmod: updated } : item;
+        works ??= new Map(JSON.parse(readFileSync('dist/archive.json', 'utf8')).items
+          .map(post => [post.url, post]));
+        const work = works.get(item.url);
+        if (work?.updated) item.lastmod = work.updated;
+        if (work?.type === 'photography') item.img = work.images.map(({ src }) => ({ url: src }));
+        return item;
       }
     })
   ],

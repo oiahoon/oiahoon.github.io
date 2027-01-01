@@ -1,13 +1,5 @@
-# Local photography fallback
+# Photography
 
-Public photography is normally uploaded to Unsplash and imported with:
-
-```bash
-npm run photos:unsplash:sync
-```
-
-Only place files here when a photograph should remain outside Unsplash, then run:
-
-```bash
-npm run photos:sync
-```
+The works directory contains responsive AVIF and WebP files for published photographs.
+Keep original exports outside the public folder. Use `npm run photos:prepare -- /path/to/export.jpg photo-slug` and follow the publishing workflow in the repository.
+Existing files at the top level remain available at their original URLs.

@@ -6,7 +6,8 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892564-172dd2778ec4?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-16-photography-two-shadows-on-the-wall/b0981585d9ce/1600.webp"
+    color: "#534f47"
     alt: "两名行人向不同方向走过建筑立面，影子落在墙上。"
     caption: "两个人从墙边经过，影子落在墙上。"
     width: 3888

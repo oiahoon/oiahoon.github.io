@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169331-08216fb61b4f?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-01-30-photography-cemyqhushoe/c890eb65e511/1600.webp"
+    color: "#1f1b15"
     alt: "花瓶放在暗处，有一束光照到花上。"
     caption: "花瓶放在暗处，有一束光照到花上。"
     width: 3888

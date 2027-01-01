@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1663050274062-7eb856773fb2?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-09-13-photography-ydz-xev8rqm/6f32b5a3b797/1600.webp"
+    color: "#605c58"
     alt: "a glass of juice sits on a desk next to a laptop"
     caption: "a glass of juice sits on a desk next to a laptop."
     width: 5952

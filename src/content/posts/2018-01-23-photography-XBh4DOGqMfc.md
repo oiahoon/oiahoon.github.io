@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1516718638842-81bf2dcd7efc?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-01-23-photography-xbh4dogqmfc/f8be77bb50ae/1600.webp"
+    color: "#806745"
     alt: "person playing piano"
     caption: "person playing piano."
     width: 5184

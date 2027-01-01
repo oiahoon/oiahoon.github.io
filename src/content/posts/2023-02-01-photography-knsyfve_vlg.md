@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254321-cc6501064a31?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2023-02-01-photography-knsyfve_vlg/cc1decf80bee/1600.webp"
+    color: "#9f9ea2"
     alt: "两个人一前一后走在田埂上。"
     caption: "两个人一前一后走在田埂上。"
     width: 3089

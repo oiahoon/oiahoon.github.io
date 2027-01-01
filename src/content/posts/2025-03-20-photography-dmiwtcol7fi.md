@@ -7,7 +7,8 @@ tags:
   - "Transit"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077628-2182eaaa5591?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-20-photography-dmiwtcol7fi/609e27fa5ca1/1600.webp"
+    color: "#363a3f"
     alt: "一列彩色的车从楼群前开过。"
     caption: "一列彩色的车从楼群前开过。"
     width: 3888

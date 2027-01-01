@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169340-ff37972876ad?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-03-09-photography-w93dcjboruk/e64b5e317474/1600.webp"
+    color: "#908f93"
     alt: "从这扇门往外看，前面还有好几道门框。"
     caption: "从这扇门往外看，前面还有好几道门框。"
     width: 3888

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1710251886503-fff7fae9ff83?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2024-03-12-photography-jqlm4cmelhc/2708b32df04f/1600.webp"
+    color: "#3f3e3f"
     alt: "a black and white photo of chairs and luggage"
     caption: "a black and white photo of chairs and luggage."
     width: 3408

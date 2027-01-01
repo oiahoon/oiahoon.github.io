@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987391-c66586fb8f46?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-10-02-photography-bfhr4s013-o/ee2da541904f/1600.webp"
+    color: "#665d59"
     alt: "猫贴着窗户往外看。"
     caption: "猫贴着窗户往外看。"
     width: 3888

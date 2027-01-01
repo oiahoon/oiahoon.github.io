@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1641569469841-927e140576cb?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-07-photography-hdsgcalses8/c6673764f7d6/1600.webp"
+    color: "#adb5c1"
     alt: "a water tower on top of a building"
     caption: "a water tower on top of a building."
     width: 3637

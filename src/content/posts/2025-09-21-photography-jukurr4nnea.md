@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077635-9da3dfe0e0f0?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-09-21-photography-jukurr4nnea/7b964d0cb189/1600.webp"
+    color: "#445048"
     alt: "从岸上往下看，有只海兽跃出了水面。"
     caption: "从岸上往下看，有只海兽跃出了水面。"
     width: 3888

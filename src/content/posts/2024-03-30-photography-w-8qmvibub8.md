@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254309-e121742e732a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-03-30-photography-w-8qmvibub8/b20741002266/1600.webp"
+    color: "#6d6d6d"
     alt: "有人打着伞，从一面镂空的墙前走过。"
     caption: "有人打着伞，从一面镂空的墙前走过。"
     width: 3411

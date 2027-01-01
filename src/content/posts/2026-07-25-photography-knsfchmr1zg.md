@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169344-28f2c537ea51?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-07-25-photography-knsfchmr1zg/3a67ba68a6b8/1600.webp"
+    color: "#232318"
     alt: "树林里的石阶两旁都是长了青苔的石头。"
     caption: "树林里的石阶两旁都是长了青苔的石头。"
     width: 3888

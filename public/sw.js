@@ -48,7 +48,8 @@ self.addEventListener('fetch', (event) => {
 
   if (request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
-  if (url.pathname === '/sw.js') return;
+  // Fingerprinted photos use the browser cache. Avoid duplicating a whole album here.
+  if (url.pathname === '/sw.js' || url.pathname.startsWith('/photos/works/')) return;
 
   // HTML documents should prefer network to keep content fresh after deploys.
   if (request.mode === 'navigate') {

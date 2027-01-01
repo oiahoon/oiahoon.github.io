@@ -17,6 +17,8 @@ const files = dir => readdirSync(dir, { recursive: true, withFileTypes: true })
 const media = /https:\/\/(?:images\.unsplash\.com|ws[123]\.sinaimg\.cn)\/[\w./-]+(?:\?(?:[\w.%+=-]|&amp;|&(?!quot;|#))*)?/g;
 const key = url => url.split('?')[0];
 const requested = new Set();
+const localPhotos = files(join(dist, 'photos/works')).length;
+console.log('Including', localPhotos, 'local photo files in the snapshot.');
 const pages = files(dist).filter(path => path.endsWith('.html'));
 if (!pages.length) throw Error('Run npm run build first');
 for (const path of pages) {
@@ -70,7 +72,7 @@ for (const page of pages) {
 git('bundle','create', join(tmp,'history.bundle'), 'HEAD');
 git('bundle','verify', join(tmp,'history.bundle'));
 writeFileSync(join(tmp, 'manifest.json'), JSON.stringify({
-  sha, pages: pages.length, missing, media: [...saved.values()].map(({ file, ...info }) => info)
+  sha, pages: pages.length, localPhotos, missing, media: [...saved.values()].map(({ file, ...info }) => info)
 }, null, 2));
 writeFileSync(join(tmp, 'README.txt'), [
   'Joey’s Notes · 私人快照 ' + sha,
@@ -78,7 +80,7 @@ writeFileSync(join(tmp, 'README.txt'), [
   '浏览器打开 http://127.0.0.1:8173/ ，按 Ctrl+C 停止。外部参考链接仍需要联网。',
   '检查完整性 shasum -a 256 -c SHA256SUMS',
   '恢复历史 git clone history.bundle restored',
-  'manifest.json 记录网络图片的实际尺寸和缺失列表。备份包含 Git 历史，请勿公开。',
+  'manifest.json 记录本地照片文件数、网络图片的实际尺寸和缺失列表。备份包含 Git 历史，请勿公开。',
 ].join('\n'));
 writeFileSync(join(tmp,'SHA256SUMS'), files(tmp).map(file => hash(readFileSync(file)) + '  ' + relative(tmp,file) + '\n').join(''));
 renameSync(tmp, out);

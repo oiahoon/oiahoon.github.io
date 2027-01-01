@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1578417618773-ec72fb71d4e4?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-01-07-photography-iiabh2d9pds/5b6d9e1b58f9/1600.webp"
+    color: "#9b8c8c"
     alt: "popcorn booth near benches and lampposts during day"
     caption: "popcorn booth near benches and lampposts during day."
     width: 6720

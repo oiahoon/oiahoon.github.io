@@ -39,41 +39,13 @@ Joey's Notes是我的个人技术博客，主要分享软件开发经验、技�
 
 ## 摄影作品发布流程
 
-### 自动化工作流
+先在仓库外保存自己的高质量导出文件，生成相册所需的 AVIF 和 WebP。
 
-1. **添加照片**
-   ```bash
-   # 将照片放入 public/photos/ 目录
-   cp your-photo.jpg public/photos/
-   ```
+```bash
+npm run photos:prepare -- /path/to/export.jpg photo-slug
+```
 
-2. **运行同步脚本**
-   ```bash
-   npm run photos:sync
-   npm run photos:sync -- --dry-run   # 预演，不落盘
-   npm run photos:sync -- --force     # 覆盖已存在文章
-   ```
-
-   脚本会自动：
-   - ✅ 压缩图片到 5MB 以下（如果超过）
-   - ✅ 提取 EXIF 数据（相机、镜头、拍摄参数）
-   - ✅ 使用照片拍摄时间作为发布日期
-   - ✅ 自动生成摄影文章
-   - ✅ 如果没有 EXIF，使用文件创建时间
-
-3. **预览和发布**
-   ```bash
-   npm run build    # 构建预览
-   git add .
-   git commit -m "feat: add new photography"
-   git push         # 推送到 GitHub，Vercel 自动部署
-   ```
-
-### 照片要求
-
-- **格式**：JPG, JPEG, PNG
-- **大小**：任意（脚本会自动压缩到 5MB 以下）
-- **建议**：保留照片 EXIF 数据以获得最佳展示效果
+将输出填入摄影稿的 `gallery`，补齐 alt 和 caption。已有 Unsplash 作品保留 `unsplash` 来源和署名。只提交公开的网页版本与稿件。详见[发布流程](docs/publishing-workflow.md)。
 
 ## Environment Variables
 

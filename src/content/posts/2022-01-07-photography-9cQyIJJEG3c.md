@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1641570061178-63caffdff444?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-07-photography-9cqyijjeg3c/d94d6a9e4cd7/1600.webp"
+    color: "#4b4e51"
     alt: "an empty subway station with a yellow arrow pointing to the left"
     caption: "an empty subway station with a yellow arrow pointing to the left."
     width: 6737

@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254328-e4d223f8c40a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-01-photography-ae9hewg6i1w/5e97c0660884/1600.webp"
+    color: "#606060"
     alt: "有人穿过大厅，地板上映出他们的影子。"
     caption: "有人穿过大厅，地板上映出他们的影子。"
     width: 4600

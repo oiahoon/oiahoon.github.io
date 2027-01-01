@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077638-e245fa1ad976?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-09-20-photography-9gf4zxrimo8/2abcd2a555a9/1600.webp"
+    color: "#413121"
     alt: "白猫坐在台阶上，背后有一小片阳光。"
     caption: "白猫坐在台阶上，背后有一小片阳光。"
     width: 3888

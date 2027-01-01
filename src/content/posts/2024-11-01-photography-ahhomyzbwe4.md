@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987401-1dffc58b53e9?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-11-01-photography-ahhomyzbwe4/28f92e379396/1600.webp"
+    color: "#5d5e63"
     alt: "傍晚，路上有人骑车经过。"
     caption: "傍晚，路上有人骑车经过。"
     width: 3888

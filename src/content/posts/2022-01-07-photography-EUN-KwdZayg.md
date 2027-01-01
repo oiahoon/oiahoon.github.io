@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1641569707854-c80945fb4719?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-07-photography-eun-kwdzayg/4b87fda4eadb/1600.webp"
+    color: "#3d3e37"
     alt: "a group of people standing around a wooden bench"
     caption: "a group of people standing around a wooden bench."
     width: 3637

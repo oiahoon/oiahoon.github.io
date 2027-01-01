@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1599229909187-3996b51c52bd?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-09-04-photography-aqwktby2jn8/7db5d282a467/1600.webp"
+    color: "#67737e"
     alt: "a large rock in the middle of a body of water"
     caption: "a large rock in the middle of a body of water."
     width: 6000

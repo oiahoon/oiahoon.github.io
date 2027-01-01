@@ -6,13 +6,15 @@ import { chromium } from 'playwright';
 const dist = resolve(import.meta.dirname, '../dist');
 const screenshots = resolve(import.meta.dirname, '../.astro/ui-screenshots');
 const origin = 'https://notes.test';
+const externalPhotos = new Set();
 const phone = { width: 390, height: 844 };
 assert(existsSync(resolve(dist, 'index.html')), 'Build the site with npm run build first.');
 
 // Serve the actual build through Playwright, with no port, CDN or analytics needed.
 async function serve(route) {
   const url = new URL(route.request().url());
-  if (url.origin !== origin) {
+  if (url.hostname === 'images.unsplash.com') externalPhotos.add(url.href);
+  if (url.origin !== origin && !url.pathname.startsWith('/photos/works/')) {
     if (route.request().resourceType() !== 'image') return route.abort();
     return route.fulfill({
       contentType: 'image/svg+xml',
@@ -124,6 +126,18 @@ async function checkPhotography(page) {
   await page.locator('[data-photo-archive-back]').waitFor();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
   const work = page.url();
+  const hero = page.locator('.photo-hero__image img.progressive-image__high');
+  await hero.evaluate(el => el.decode());
+  assert.match(await hero.evaluate(el => el.currentSrc), /\/photos\/works\/.*\.avif$/);
+  assert.equal(await page.locator('[data-lightbox-avif]').getAttribute('srcset'), null);
+  await page.locator('[data-open-lightbox]').first().click();
+  const full = page.locator('[data-lightbox-image]');
+  await full.waitFor();
+  await full.evaluate(el => el.decode());
+  assert([1600, 2400].includes(await full.evaluate(el => el.naturalWidth)));
+  await page.keyboard.press('Escape');
+  await full.waitFor({ state: 'hidden' });
+  assert.equal(externalPhotos.size, 0, 'Unexpected image request to Unsplash');
   const hint = page.locator('.photo-work-strip__hint');
   await hint.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await capture(page, 'photo-strip');

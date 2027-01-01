@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1539015338173-772359b8fedd?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-10-08-photography-p01sievdv3y/5b0daecd9a10/1600.webp"
+    color: "#685556"
     alt: "clear drinking glass on top of brown wooden table"
     caption: "A very nice place in Chengdu, can take a good picture everywhere."
     width: 6720

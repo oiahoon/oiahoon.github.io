@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169349-b100fba4cb61?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-01-20-photography-p2fidolak2e/521aeb61562a/1600.webp"
+    color: "#454747"
     alt: "瓦上有一点积雪，河里有条小船。"
     caption: "瓦上有一点积雪，河里有条小船。"
     width: 3888

@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987400-4ac15550cefe?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-11-15-photography-vrd-v5pov6c/7f2d7382bc37/1600.webp"
+    color: "#6f7271"
     alt: "两个人沿着山坡上的路往下走。"
     caption: "两个人沿着山坡上的路往下走。"
     width: 3888

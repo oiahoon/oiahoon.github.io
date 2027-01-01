@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1659890080812-176a804498a4?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-08-07-photography-rdayyg4kopc/9965095c5c33/1600.webp"
+    color: "#5e5957"
     alt: "a store with a lot of clothes on the racks"
     caption: "a store with a lot of clothes on the racks."
     width: 5952

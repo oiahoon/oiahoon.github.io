@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254309-6d20d784e2ff?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-10-01-photography-aott2xzi2nu/2bdbd9917d71/1600.webp"
+    color: "#887d6b"
     alt: "太阳从雾后面出来，能看见一座小山。"
     caption: "太阳从雾后面出来，能看见一座小山。"
     width: 4600

@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254318-d5d288abfff5?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-05-19-photography-cnk5dohwdkg/188237750e8d/1600.webp"
+    color: "#a0978a"
     alt: "一群海狮挤在码头边的平台上。"
     caption: "一群海狮挤在码头边的平台上。"
     width: 4600

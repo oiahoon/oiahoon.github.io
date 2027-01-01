@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1530712024539-ecd73dfb1c9d?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-07-04-photography-jg3ntqilepo/f256294c5f4e/1600.webp"
+    color: "#ab5729"
     alt: "person taking picture of temple"
     caption: "Japan, Fushimi Inari, Senbon Torii."
     width: 6720

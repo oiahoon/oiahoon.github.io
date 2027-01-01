@@ -7,12 +7,12 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1710398713147-5d8040207e7b?ixid=M3w4MjA3NjB8MHwxfGFsbHx8fHx8fHx8fDE3NjEyNjE1Njh8&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80
+  - src: "/photos/works/2024-03-14-photography-i6q456va_nw/d294ba2387c1/1600.webp"
+    color: "#594f4f"
     alt: 红色出租车在香港街道上快速经过 Stockholm 店铺橱窗
     caption: 红色出租车几乎占满前景，模糊的车身让背后的橱窗、门牌和街面都暂时退到后面。
-    width: 1200
-    height: 800
+    width: 5952
+    height: 3968
 camera:
   model: 'Leica Camera AG, LEICA M (Typ 262)'
 location: Hong Kong

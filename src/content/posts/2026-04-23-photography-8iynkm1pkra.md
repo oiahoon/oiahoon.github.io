@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169347-e937fe4b2076?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-04-23-photography-8iynkm1pkra/0ea08fff7a62/1600.webp"
+    color: "#434d61"
     alt: "一匹马在山坡顶上低头吃草。"
     caption: "一匹马在山坡顶上低头吃草。"
     width: 3888

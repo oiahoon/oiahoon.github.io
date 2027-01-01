@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1543594552-ecca2f9d9520?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-11-30-photography-m3gnv-h69rs/6bb537eba768/1600.webp"
+    color: "#694931"
     alt: "close-up photography of glass dispensers"
     caption: "close-up photography of glass dispensers."
     width: 6720

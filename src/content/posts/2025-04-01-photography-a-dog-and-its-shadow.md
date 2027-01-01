@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892576-7c8826b7295e?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-04-01-photography-a-dog-and-its-shadow/6c1a114f44e8/1600.webp"
+    color: "#8a8a8a"
     alt: "黑狗从有斑驳树影的石砖上走过，长影伸向画面边缘。"
     caption: "一只黑狗走过石砖路，影子拉得很长。"
     width: 3436

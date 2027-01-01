@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1556468312-d16fad19aedc?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-04-28-photography-u2jesvrhyue/1a255bbc701a/1600.webp"
+    color: "#595a4e"
     alt: "black and gray tabby cat lying on brown surface"
     caption: "black and gray tabby cat lying on brown surface."
     width: 4995

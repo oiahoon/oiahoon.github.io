@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254332-ea9d270a011d?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2022-01-29-photography-m4c7fi-yyr8/c2ccd279f9c2/1600.webp"
+    color: "#2d363d"
     alt: "湖上都是乌云，只有靠近地平线的一条还亮着。"
     caption: "湖上都是乌云，只有靠近地平线的一条还亮着。"
     width: 4600

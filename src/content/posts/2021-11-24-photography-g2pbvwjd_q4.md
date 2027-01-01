@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254313-0819acc72e7a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2021-11-24-photography-g2pbvwjd_q4/1e58dc43d2ff/1600.webp"
+    color: "#6b6049"
     alt: "有人骑车从一整片亮着灯的墙前经过。"
     caption: "有人骑车从一整片亮着灯的墙前经过。"
     width: 3089

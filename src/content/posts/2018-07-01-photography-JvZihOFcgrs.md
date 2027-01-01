@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1530451444500-5dce90309851?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-07-01-photography-jvzihofcgrs/f069a2b68ced/1600.webp"
+    color: "#766c59"
     alt: "green and brown seeds"
     caption: "strolled on the street of LuoMu, beans are drying everywhere. Attracted by the beautiful color, Click to take a picture, then look at the picture only to find a small bee on the picture. ; p."
     width: 5472

@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987436-610ad37b2756?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-08-photography-nhfs-ykhxp0/c04afc6b4f29/1600.webp"
+    color: "#272928"
     alt: "隔着车窗看见一辆黄色出租车。"
     caption: "隔着车窗看见一辆黄色出租车。"
     width: 3888

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1660379065899-8ac3d92521fd?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-08-13-photography-biwqk7mhzuy/3d19bde1ddf0/1600.webp"
+    color: "#4e493b"
     alt: "a person holding a fork and a glass of liquid"
     caption: "a person holding a fork and a glass of liquid."
     width: 5948

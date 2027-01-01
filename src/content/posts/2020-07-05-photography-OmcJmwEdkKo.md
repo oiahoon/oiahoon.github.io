@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1593965426657-4f95215aeba4?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-07-05-photography-omcjmwedkko/76956a00201f/1600.webp"
+    color: "#3c312d"
     alt: "coffee beans in clear glass mug"
     caption: "coffee beans in clear glass mug."
     width: 6000

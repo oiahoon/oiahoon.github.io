@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1599229942182-cb6ea6851ccd?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-09-04-photography-u4qoaaqp5ei/2b4607df1a13/1600.webp"
+    color: "#9aa2a9"
     alt: "birds flying over the sea during daytime"
     caption: "birds flying over the sea during daytime."
     width: 6000

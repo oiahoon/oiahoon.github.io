@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254365-1303cb109cfd?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-25-photography-o_yobhm2vkg/b6f71842b7e2/1600.webp"
+    color: "#8b897e"
     alt: "两个人从桥下走过，后面是一扇红色铁门。"
     caption: "两个人从桥下走过，后面是一扇红色铁门。"
     width: 4600

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1516896080970-c4416173cdd4?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-01-25-photography-md9wzp1y1bi/f5a5ee6a9c11/1600.webp"
+    color: "#888a83"
     alt: "orange and white cat"
     caption: "cat."
     width: 5184

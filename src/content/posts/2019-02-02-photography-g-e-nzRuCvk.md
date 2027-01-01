@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1549079404-36e4e67f8e6f?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-02-02-photography-g-e-nzrucvk/1df906ac42e2/1600.webp"
+    color: "#564e47"
     alt: "girl standing and holding bottle in brown field"
     caption: "girl standing and holding bottle in brown field."
     width: 2685

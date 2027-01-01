@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1635484868888-f29fe141733a?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2021-10-29-photography-ds8nbw92mbu/464b0a4044ce/1600.webp"
+    color: "#4c4846"
     alt: "a man wearing a face mask on a train"
     caption: "People on the subway focused on their phones."
     width: 2433

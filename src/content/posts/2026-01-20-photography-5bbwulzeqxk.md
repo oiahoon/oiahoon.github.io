@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169356-040c24eaf2d0?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-01-20-photography-5bbwulzeqxk/5ee266d51b02/1600.webp"
+    color: "#353939"
     alt: "一只黑天鹅游到桥洞旁边。"
     caption: "一只黑天鹅游到桥洞旁边。"
     width: 3888

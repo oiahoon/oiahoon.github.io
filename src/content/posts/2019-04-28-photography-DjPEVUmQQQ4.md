@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1556468304-c23be4a64837?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-04-28-photography-djpevumqqq4/6ce35cecbbfb/1600.webp"
+    color: "#45483b"
     alt: "short-furred gray cat lying on brown floor"
     caption: "short-furred gray cat lying on brown floor."
     width: 6720

@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169337-866343693027?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-07-25-photography-y5yueh_vbhk/f806f6fb2401/1600.webp"
+    color: "#879893"
     alt: "云遮住了一部分山坡，旁边的草地还亮着。"
     caption: "云遮住了一部分山坡，旁边的草地还亮着。"
     width: 3888

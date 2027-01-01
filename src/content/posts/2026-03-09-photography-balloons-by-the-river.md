@@ -6,7 +6,8 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892581-e220c65211e0?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-03-09-photography-balloons-by-the-river/8c954ec3aefb/1600.webp"
+    color: "#606164"
     alt: "江边的草地上，一辆小车旁聚着彩色气球，另一团悬在空中。"
     caption: "有人在江边卖气球，头顶还飘着一串。"
     width: 3888

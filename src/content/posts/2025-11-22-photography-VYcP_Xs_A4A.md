@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1763819089956-5749bf52653c?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2025-11-22-photography-vycp_xs_a4a/6619a22a5148/1600.webp"
+    color: "#5a5345"
     alt: "Child climbing a large pine tree in a field."
     caption: "Child climbing a large pine tree in a field."
     width: 6336

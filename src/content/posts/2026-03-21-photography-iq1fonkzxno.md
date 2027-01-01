@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169377-460cd0395f4b?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-03-21-photography-iq1fonkzxno/4dc0f3197f24/1600.webp"
+    color: "#252526"
     alt: "砖墙的小圆镜里能看见外面的街。"
     caption: "砖墙的小圆镜里能看见外面的街。"
     width: 3888

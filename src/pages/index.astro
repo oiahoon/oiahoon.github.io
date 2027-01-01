@@ -29,6 +29,7 @@ function photoMeta(photo: typeof photographs[number]) {
         <a href={`/posts/${heroPhoto.id}/`} class="home-hero__media" data-astro-prefetch aria-label={`查看摄影作品 ${heroPhoto.data.title}`}>
           <ProgressiveImage
             src={photoImage(heroPhoto)!.src}
+            color={photoImage(heroPhoto)!.color}
             alt={photoImage(heroPhoto)!.alt || heroPhoto.data.title || 'Selected photograph'}
             class="home-hero__image"
             loading="eager"
@@ -70,6 +71,7 @@ function photoMeta(photo: typeof photographs[number]) {
               <a href={`/posts/${photo.id}/`} class="selected-card__media" data-astro-prefetch>
                 <ProgressiveImage
                   src={image.src}
+                  color={image.color}
                   alt={image.alt || photo.data.title || 'Selected photograph'}
                   class="selected-card__image"
                   loading="lazy"

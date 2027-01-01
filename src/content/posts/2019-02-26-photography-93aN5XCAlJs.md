@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1551192287-85281fde70fe?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-02-26-photography-93an5xcaljs/b8c1a041c4f4/1600.webp"
+    color: "#869094"
     alt: "glass moist photo of people walking on street"
     caption: "glass moist photo of people walking on street."
     width: 2834

@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987389-79267ccbf9f4?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-08-photography-c2mlbp7h5gg/c07986baad1c/1600.webp"
+    color: "#2e3f57"
     alt: "树梢上方露出大半个摩天轮。"
     caption: "树梢上方露出大半个摩天轮。"
     width: 3888

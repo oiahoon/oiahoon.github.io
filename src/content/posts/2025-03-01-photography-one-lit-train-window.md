@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892625-efb71ac6bc6a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-01-photography-one-lit-train-window/9ed47672aa5a/1600.webp"
+    color: "#38391e"
     alt: "夜色中的黄色列车，明亮的车窗里坐着几位面朝不同方向的乘客。"
     caption: "天黑了，从站台上还能看见车里的乘客。"
     width: 4600

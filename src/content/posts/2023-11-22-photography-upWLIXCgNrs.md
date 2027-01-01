@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1700631530186-ecb6b979fbe3?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2023-11-22-photography-upwlixcgnrs/a1862dfefd97/1600.webp"
+    color: "#514e4a"
     alt: "a blurry image of a person walking by a window"
     caption: "A snapshot at the art museum, people scurrying past."
     width: 5952

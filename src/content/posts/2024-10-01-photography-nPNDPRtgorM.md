@@ -7,12 +7,12 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1727791987703-51a41ab05669?ixid=M3w4MjA3NjB8MHwxfGFsbHx8fHx8fHx8fDE3NjEyNjE1NzB8&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80
+  - src: "/photos/works/2024-10-01-photography-npndprtgorm/a9ac1b57c3a8/1600.webp"
+    color: "#4a564b"
     alt: 一棵巨大雨树的树冠覆盖停车位和几辆汽车
     caption: 树枝向四周伸开，把天空、停车位和路边车辆都压在一片绿色阴影下面。
-    width: 1200
-    height: 800
+    width: 3968
+    height: 5952
 camera:
   model: 'Leica Camera AG, LEICA M (Typ 262)'
 location: Singapore

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1530451918823-b2c35b34f7e6?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-07-01-photography-w7libetme9c/f63ed3cccb67/1600.webp"
+    color: "#757a80"
     alt: "a group of elderly people playing a game of cards"
     caption: "a group of elderly people playing a game of cards."
     width: 5472

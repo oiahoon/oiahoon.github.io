@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1660467796738-1db8627ca958?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-08-14-photography-6a-hgnojz0o/e3850be295f0/1600.webp"
+    color: "#655535"
     alt: "a person sitting on a couch"
     caption: "a person sitting on a couch."
     width: 5952

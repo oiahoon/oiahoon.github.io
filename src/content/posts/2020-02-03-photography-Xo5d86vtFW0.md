@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1580747005786-ee7c49567b6a?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-02-03-photography-xo5d86vtfw0/fd8e28d3b10e/1600.webp"
+    color: "#373e43"
     alt: "white and black cat on window"
     caption: "white and black cat on window."
     width: 5683

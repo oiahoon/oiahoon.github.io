@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1593965480452-ee46ead33bc9?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-07-05-photography-cb0g3of20be/328a0592a154/1600.webp"
+    color: "#2b2b2b"
     alt: "grayscale photo of empty hallway"
     caption: "grayscale photo of empty hallway."
     width: 6000

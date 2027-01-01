@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1556468290-99a726d414bf?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-04-28-photography-cqj7p8iblii/6c8a1dbbdcf5/1600.webp"
+    color: "#404638"
     alt: "silver tabby cat"
     caption: "silver tabby cat."
     width: 3759

@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254323-75ab77e64c3b?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2022-09-01-photography-dyevqcw-o5k/b691ce0552f1/1600.webp"
+    color: "#787777"
     alt: "有人坐在灰墙前，面前摆着一地东西。"
     caption: "有人坐在灰墙前，面前摆着一地东西。"
     width: 4600

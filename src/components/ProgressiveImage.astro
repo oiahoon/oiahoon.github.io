@@ -1,11 +1,12 @@
 ---
-import { resolveResponsiveSrcSet } from '../utils/responsive-images';
+import { localPhoto, resolveResponsiveSrcSet } from '../utils/responsive-images';
 
 export interface Props {
   src: string;
   alt: string;
   class?: string;
   lowSrc?: string;
+  color?: string;
   loading?: 'eager' | 'lazy';
   decoding?: 'sync' | 'async' | 'auto';
   sizes?: string;
@@ -62,29 +63,28 @@ function resolveLowResSource(imageSrc: string) {
   return '/img/photo-placeholder.svg';
 }
 
-const placeholderSrc = lowSrc || resolveLowResSource(src);
-
-const responsiveSrcSet = srcset || resolveResponsiveSrcSet(src, widths);
+const work = localPhoto(src);
+const imageProps = { alt, sizes, width, height, loading, decoding, style, fetchpriority };
 ---
 
-<span class={`progressive-image ${className}`} data-progressive-image>
-  <img src={placeholderSrc} alt="" aria-hidden="true" class="progressive-image__low" loading={loading} decoding="async" fetchpriority="low" />
-  <img
-    src={src}
-    srcset={responsiveSrcSet}
-    alt={alt}
-    class="progressive-image__high"
-    loading={loading}
-    decoding={decoding}
-    sizes={sizes}
-    width={width}
-    height={height}
-    style={style}
-    fetchpriority={fetchpriority}
-    onload="this.parentElement.dataset.state='loaded'"
-    onerror="this.parentElement.dataset.state='error'"
-  />
-</span>
+{work ? (
+  <picture class={`progressive-image ${className}`} data-progressive-image style={{ backgroundColor: Astro.props.color }}>
+    <source type="image/avif" srcset={work.avif} sizes={sizes} />
+    <img src={work.src} srcset={work.webp} class="progressive-image__high" {...imageProps} />
+  </picture>
+) : (
+  <span class={`progressive-image ${className}`} data-progressive-image>
+    <img src={lowSrc || resolveLowResSource(src)} alt="" aria-hidden="true" class="progressive-image__low" loading={loading} decoding="async" fetchpriority="low" />
+    <img
+      src={src}
+      srcset={srcset || resolveResponsiveSrcSet(src, widths)}
+      class="progressive-image__high"
+      {...imageProps}
+      onload="this.parentElement.dataset.state='loaded'"
+      onerror="this.parentElement.dataset.state='error'"
+    />
+  </span>
+)}
 
 <style>
   .progressive-image {

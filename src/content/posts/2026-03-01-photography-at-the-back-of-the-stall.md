@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892627-2d189571f896?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-03-01-photography-at-the-back-of-the-stall/4050ec8bfd41/1600.webp"
+    color: "#5a5347"
     alt: "摊主在垂挂的货物之间低头看手机，右侧路人的背影挡住一角。"
     caption: "摊主坐在里面看手机。"
     width: 4600

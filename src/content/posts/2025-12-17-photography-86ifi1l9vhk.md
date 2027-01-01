@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169344-74c5e327eaec?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-12-17-photography-86ifi1l9vhk/a07d08145c4a/1600.webp"
+    color: "#707263"
     alt: "两个人坐在树下的长椅上看湖。"
     caption: "两个人坐在树下的长椅上看湖。"
     width: 3888

@@ -7,12 +7,12 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1727791911652-56620edc34c1?ixid=M3w4MjA3NjB8MHwxfGFsbHx8fHx8fHx8fDE3NjEyNjE1Njl8&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80
+  - src: "/photos/works/2024-10-01-photography-b6hlboogdju/dfff812cc334/1600.webp"
+    color: "#454c48"
     alt: 写着 Drawing Room 的窗玻璃前摆着彩色器皿和绿色蜡烛杯
     caption: 手写字留在玻璃上，窗外的树影和窗台上的器皿被压成同一层安静的室内光。
-    width: 1200
-    height: 800
+    width: 11656
+    height: 8742
 camera:
   model: 'Hasselblad, CFV 100C/907X'
 location: Cafe

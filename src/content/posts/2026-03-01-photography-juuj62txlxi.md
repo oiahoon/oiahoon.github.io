@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169377-eacba680f09d?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-03-01-photography-juuj62txlxi/90b15064b93c/1600.webp"
+    color: "#736d63"
     alt: "两个人穿过广场，地面的灯还亮着。"
     caption: "两个人穿过广场，地面的灯还亮着。"
     width: 4600

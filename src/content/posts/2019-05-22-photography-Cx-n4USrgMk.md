@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1558530755-e4785fddbe89?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-05-22-photography-cx-n4usrgmk/bd8223474dde/1600.webp"
+    color: "#3c4545"
     alt: "gray action camera"
     caption: "gray action camera."
     width: 2911

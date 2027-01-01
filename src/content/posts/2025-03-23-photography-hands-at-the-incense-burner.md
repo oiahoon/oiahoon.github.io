@@ -6,7 +6,8 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892561-490d4d890d4c?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-23-photography-hands-at-the-incense-burner/0cd19de236e4/1600.webp"
+    color: "#554c49"
     alt: "香炉前一位男子摊开双手，前景掠过一只手，右边有人扶墨镜。"
     caption: "有人站在香炉前祈福。"
     width: 3888

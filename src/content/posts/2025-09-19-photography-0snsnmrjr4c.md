@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077624-cba660eb9ac0?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-09-19-photography-0snsnmrjr4c/894bcf01877e/1600.webp"
+    color: "#585e62"
     alt: "窗边放着一个行李箱，外面停着一架飞机。"
     caption: "窗边放着一个行李箱，外面停着一架飞机。"
     width: 3888

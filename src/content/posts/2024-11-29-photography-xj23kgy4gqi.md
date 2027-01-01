@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987402-efe13bfdbd7b?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-11-29-photography-xj23kgy4gqi/ddb244dec878/1600.webp"
+    color: "#585e64"
     alt: "两个人从结着冰的瀑布下面走过。"
     caption: "两个人从结着冰的瀑布下面走过。"
     width: 3888

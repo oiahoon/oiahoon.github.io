@@ -2,7 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import ProgressiveImage from '../components/ProgressiveImage.astro';
 import UiIcon from '../components/UiIcon.astro';
-import { resolveResponsiveSrcSet } from '../utils/responsive-images';
+import { localPhoto, photoUrl, resolveResponsiveSrcSet } from '../utils/responsive-images';
 
 export interface Props {
   structuredData: string;
@@ -15,7 +15,7 @@ export interface Props {
   header_img?: string;
   description?: string;
   lang: 'zh' | 'en';
-  gallery?: Array<{ src: string; alt?: string; caption?: string; width?: number; height?: number }>;
+  gallery?: Array<{ src: string; color?: string; alt?: string; caption?: string; width?: number; height?: number }>;
   camera?: { model?: string; lens?: string; settings?: string };
   location?: string;
   publishedDate?: string;
@@ -84,6 +84,7 @@ const fallbackTitle = title || `摄影作品 · ${date.toLocaleDateString(lang =
 const visiblePhotoCollection = photoCollection.filter((work) => Boolean(work.image));
 const activeWorkIndex = Math.max(visiblePhotoCollection.findIndex((work) => work.active), 0);
 const totalWorks = visiblePhotoCollection.length;
+const stripSizes = '(min-width: 1024px) 15rem, (min-width: 721px) 17rem, 14rem';
 const workWindowSize = 15;
 const workWindowHalf = Math.floor(workWindowSize / 2);
 const workWindowStart = Math.min(
@@ -103,12 +104,14 @@ const navigation = [
 ] as const;
 ---
 
-<BaseLayout structuredData={Astro.props.structuredData} author={Astro.props.author} title={`${fallbackTitle} | Joey's Notes`} description={description || subtitle || fallbackTitle} image={cover} lang={lang} themeMode="locked-dark">
+<BaseLayout structuredData={Astro.props.structuredData} author={Astro.props.author} title={`${fallbackTitle} | Joey's Notes`} description={description || subtitle || fallbackTitle} image={cover && photoUrl(cover)} lang={lang} themeMode="locked-dark">
   <article
     class="photo-page"
     id="top"
     data-photo-gallery={JSON.stringify(allPhotos.map((photo, index) => ({
-      src: photo.src,
+      src: photoUrl(photo.src),
+      full: localPhoto(photo.src, photo.width)?.full,
+      thumb: localPhoto(photo.src)?.thumb,
       alt: photo.alt || `照片 ${index + 1}`,
       caption: photo.caption || '',
       index: index + 1,
@@ -200,6 +203,7 @@ const navigation = [
               <div class="photo-camera-frame__image">
                 <ProgressiveImage
                   src={heroPhoto.src}
+                  color={heroPhoto.color}
                   alt={heroPhoto.alt || title || '摄影作品'}
                   class="photo-hero__image"
                   loading="eager"
@@ -275,7 +279,7 @@ const navigation = [
             {allPhotos.map((photo, index) => (
               <a href={`#photo-${index + 1}`} class="photo-rail__item" data-photo-link data-photo-target={String(index + 1)}>
                 <img
-                  src={photo.src}
+                  src={localPhoto(photo.src)?.thumb || photo.src}
                   alt={photo.alt || `照片 ${index + 1}`}
                   class="photo-rail__thumb"
                   loading="lazy"
@@ -296,6 +300,7 @@ const navigation = [
                 <div class="photo-gallery__frame">
                   <ProgressiveImage
                     src={photo.src}
+                    color={photo.color}
                     alt={photo.alt || `Photo ${index + 2}`}
                     class="photo-gallery__image"
                     loading={index < 1 ? 'eager' : 'lazy'}
@@ -351,28 +356,34 @@ const navigation = [
           </div>
 
           <div class="photo-work-strip__rail" data-work-rail>
-            {nearbyPhotoCollection.map((work) => (
-              <a
-                href={`/posts/${work.slug}/`}
-                class={`photo-work-strip__item ${work.active ? 'is-active' : ''}`}
-                data-work-link
-                data-astro-prefetch
-              >
-                <img
-                  src={work.image}
-                  srcset={work.image && resolveResponsiveSrcSet(work.image, [224, 448, 672])}
-                  sizes="(min-width: 1024px) 15rem, (min-width: 721px) 17rem, 14rem"
-                  alt={work.title || '摄影作品预览'}
-                  class="photo-work-strip__thumb"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div class="photo-work-strip__copy">
-                  <p class="photo-work-strip__date">{work.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}</p>
-                  {work.title && <p class="photo-work-strip__name">{work.title}</p>}
-                </div>
-              </a>
-            ))}
+            {nearbyPhotoCollection.map((work) => {
+              const image = work.image && localPhoto(work.image);
+              return (
+                <a
+                  href={`/posts/${work.slug}/`}
+                  class={`photo-work-strip__item ${work.active ? 'is-active' : ''}`}
+                  data-work-link
+                  data-astro-prefetch
+                >
+                  <picture>
+                    {image && <source type="image/avif" srcset={image.avif} sizes={stripSizes} />}
+                    <img
+                      src={image ? image.thumb : work.image}
+                      srcset={image ? image.thumb + ' 448w' : work.image && resolveResponsiveSrcSet(work.image, [224, 448, 672])}
+                      sizes={stripSizes}
+                      alt={work.title || '摄影作品预览'}
+                      class="photo-work-strip__thumb"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                  <div class="photo-work-strip__copy">
+                    <p class="photo-work-strip__date">{work.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US')}</p>
+                    {work.title && <p class="photo-work-strip__name">{work.title}</p>}
+                  </div>
+                </a>
+              );
+            })}
           </div>
           <p class="photo-work-strip__scroll-hint">横向滑动查看更多作品</p>
         </section>
@@ -382,7 +393,10 @@ const navigation = [
         <button type="button" class="photo-lightbox__close" data-lightbox-close aria-label="关闭全屏查看">关闭</button>
         {hasMultiplePhotos && <button type="button" class="photo-lightbox__nav photo-lightbox__nav--prev" data-lightbox-prev aria-label="查看上一张">←</button>}
         <div class="photo-lightbox__stage">
-          <img src="" alt="" class="photo-lightbox__image" data-lightbox-image />
+          <picture style="display: contents">
+            <source type="image/avif" data-lightbox-avif hidden />
+            <img alt="" class="photo-lightbox__image" data-lightbox-image />
+          </picture>
           {(hasMultiplePhotos || heroPhoto?.caption?.trim()) && (
             <div class="photo-lightbox__meta">
               {hasMultiplePhotos && <p class="photo-lightbox__counter" data-lightbox-counter></p>}
@@ -1897,6 +1911,9 @@ const navigation = [
     const current = photos[lightboxIndex];
     if (!current || !lightboxImage) return;
 
+    const avif = lightbox.querySelector('[data-lightbox-avif]');
+    if (current.full) avif.srcset = current.full;
+    else avif.removeAttribute('srcset');
     lightboxImage.src = current.src;
     lightboxImage.alt = current.alt || '';
     if (lightboxCaption) lightboxCaption.textContent = current.caption || '';
@@ -1914,7 +1931,7 @@ const navigation = [
         thumb.className = `photo-lightbox__thumb ${index === lightboxIndex ? 'is-active' : ''}`;
         thumb.dataset.lightboxThumb = String(index);
         thumb.setAttribute('aria-label', `查看第 ${index + 1} 张照片`);
-        image.src = photo.src;
+        image.src = photo.thumb || photo.src;
         image.alt = photo.alt || `照片 ${index + 1}`;
         thumb.append(image);
         thumb.addEventListener('click', () => {

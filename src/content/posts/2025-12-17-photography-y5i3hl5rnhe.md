@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169406-cbdd1918f59f?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-12-17-photography-y5i3hl5rnhe/92bf1f0a54f4/1600.webp"
+    color: "#807b78"
     alt: "从树枝下面看过去，湖面上有几艘小船。"
     caption: "从树枝下面看过去，湖面上有几艘小船。"
     width: 3888

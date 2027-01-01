@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077829-d4a7584ded21?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-09-27-photography-vhs5ihh_uqu/5dfe88fdca3c/1600.webp"
+    color: "#3d3b24"
     alt: "几棵树的枝干交错在一起，挡住了头顶的光。"
     caption: "几棵树的枝干交错在一起，挡住了头顶的光。"
     width: 3888

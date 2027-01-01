@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892589-4720965fc65a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-02-01-photography-yellow-lines-by-the-water/81b385bfa708/1600.webp"
+    color: "#8da5ab"
     alt: "从上方俯看，一个戴黄帽的人沿蓝绿色海水和黄色台阶走过。"
     caption: "从上面往下看，有个戴黄帽的人从海边走过。"
     width: 3089

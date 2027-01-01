@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1577288738141-755f28746c03?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-12-25-photography-humwcphzeyg/67860610644a/1600.webp"
+    color: "#754c3d"
     alt: "brown leaves"
     caption: "brown leaves."
     width: 6720

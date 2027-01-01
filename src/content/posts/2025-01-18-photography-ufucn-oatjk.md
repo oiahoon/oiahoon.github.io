@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077622-b1d6cabbb2ac?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-01-18-photography-ufucn-oatjk/66b9cd69f5ea/1600.webp"
+    color: "#1a130f"
     alt: "有只手正往红杯子里倒牛奶。"
     caption: "有只手正往红杯子里倒牛奶。"
     width: 3888

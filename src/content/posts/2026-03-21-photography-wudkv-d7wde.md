@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169345-5f4a1af8a407?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-03-21-photography-wudkv-d7wde/bafcf925727c/1600.webp"
+    color: "#16120e"
     alt: "天黑以后，楼和灯光一起映在水里。"
     caption: "天黑以后，楼和灯光一起映在水里。"
     width: 3888

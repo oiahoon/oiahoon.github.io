@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1593964457849-0d78aaa3c844?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-07-05-photography-jsaoocqgwha/45f4254c8925/1600.webp"
+    color: "#262727"
     alt: "black and gray game console"
     caption: "black and gray game console."
     width: 6000

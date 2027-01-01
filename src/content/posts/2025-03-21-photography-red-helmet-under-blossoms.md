@@ -6,7 +6,8 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892555-4d63d0b40ae9?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-21-photography-red-helmet-under-blossoms/a02f134010c2/1600.webp"
+    color: "#5a545a"
     alt: "粉色樱花盖住砖楼的拱窗，戴红头盔的骑车人从画面下方掠过。"
     caption: "樱花开了，有人戴着红头盔从树下经过。"
     width: 3888

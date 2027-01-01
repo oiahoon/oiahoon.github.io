@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1580747037387-553295cc0977?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-02-03-photography-0whcmj_7wy4/fa2ee7c16898/1600.webp"
+    color: "#594c47"
     alt: "brown and black abstract painting"
     caption: "brown and black abstract painting."
     width: 6720

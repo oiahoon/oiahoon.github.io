@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987393-ba5fc09ea79d?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-17-photography-l7zkdxce5lm/1f633e41a472/1600.webp"
+    color: "#5b6169"
     alt: "水里映着对面的楼，几根柱子露出水面。"
     caption: "水里映着对面的楼，几根柱子露出水面。"
     width: 3888

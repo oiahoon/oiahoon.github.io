@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254324-681d361a2a26?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-06-01-photography--60q48j09nu/1a0b17615155/1600.webp"
+    color: "#b3b2ae"
     alt: "几座红色的房子挨着水边，后面是山。"
     caption: "几座红色的房子挨着水边，后面是山。"
     width: 4600

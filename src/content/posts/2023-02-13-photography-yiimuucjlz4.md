@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254355-9c194675c9c7?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2023-02-13-photography-yiimuucjlz4/2367b350f27f/1600.webp"
+    color: "#888888"
     alt: "窗帘透进来的光落在沙发背上。"
     caption: "窗帘透进来的光落在沙发背上。"
     width: 3089

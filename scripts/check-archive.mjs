@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const read = path => readFileSync(join('dist', path), 'utf8');
 const data = JSON.parse(read('archive.json'));
 const { items, author, site } = data;
-const sitemap = [...read('sitemap-0.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const xml = read('sitemap-0.xml');
+const imageLinks = new Set([...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m => m[1]));
+const variants = new Set();
+const sitemap = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const ld = page => JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]);
 const links = new Set(sitemap);
 assert.equal(sitemap.length, links.size);
@@ -37,7 +41,29 @@ for (const item of items) {
   assert.equal(meta.url, item.url);
   if (item.type === 'photography') {
     assert.equal(meta['@type'], 'Photograph');
-    assert.equal(meta.image[0].contentUrl, item.images[0].src);
+    assert.equal(meta.sameAs, item.source);
+    if (item.source) assert(page.includes('href="' + item.source), item.id);
+    assert(!page.includes('images.unsplash.com/'), item.id);
+    const gallery = JSON.parse(page.match(/data-photo-gallery="([^"]+)"/)[1]
+      .replaceAll('&quot;', '"').replaceAll('&#34;', '"').replaceAll('&amp;', '&'));
+    for (const [index, image] of item.images.entries()) {
+      assert.equal(meta.image[index].contentUrl, image.src);
+      assert(imageLinks.has(image.src), image.src);
+      const path = new URL(image.src).pathname;
+      if (!path.startsWith('/photos/works/')) continue;
+      const photo = gallery[index];
+      assert.equal(new URL(photo.src, site).href, image.src);
+      assert.equal(photo.thumb, photo.src.replace('/1600.webp', '/448.webp'));
+      const names = ['448.avif', '768.avif', '1152.avif', '1600.avif', '448.webp', '1600.webp'];
+      if (photo.full.endsWith('/2400.avif')) names.push('2400.avif');
+      const hash = createHash('sha256');
+      for (const name of names) {
+        const file = path.replace('1600.webp', name);
+        variants.add(file);
+        hash.update(name).update(readFileSync(join('dist', file)));
+      }
+      assert.equal(path.split('/').at(-2), hash.digest('hex').slice(0, 12), path);
+    }
     assert(!item.markdown);
   } else {
     assert.equal(meta['@type'], 'BlogPosting');
@@ -49,5 +75,14 @@ for (const item of items) {
       assert(page.includes('type="text/markdown"'));
     }
   }
+}
+if (variants.size) {
+  for (const file of readdirSync('dist/photos/works', { recursive: true, withFileTypes: true })) {
+    if (file.isFile()) {
+      const path = join(file.parentPath, file.name).slice('dist'.length);
+      assert(variants.has(path), 'Unexpected public photo file: ' + path);
+    }
+  }
+  console.log('Verified', variants.size, 'photo files and their content hashes.');
 }
 console.log('Verified', items.length, 'public works,', items.filter(p => p.markdown).length, 'Markdown editions and', links.size, 'canonical sitemap entries.');

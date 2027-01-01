@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1593965492548-b4c6708618db?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-07-05-photography-oideihb6pea/25dd7503b5f0/1600.webp"
+    color: "#242424"
     alt: "grayscale photo of man riding motorcycle on road"
     caption: "grayscale photo of man riding motorcycle on road."
     width: 6000

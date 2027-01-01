@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1599870832714-d44951e85a7f?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-09-12-photography-y4hloqfzqlq/6680e7de64bb/1600.webp"
+    color: "#757f80"
     alt: "water droplets on glass window"
     caption: "🌧️."
     width: 4032

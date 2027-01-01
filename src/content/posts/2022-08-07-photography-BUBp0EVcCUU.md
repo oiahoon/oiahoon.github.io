@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1659890180456-8a38c0fc210b?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-08-07-photography-bubp0evccuu/61be757c1a4f/1600.webp"
+    color: "#233425"
     alt: "a pink flower surrounded by green leaves"
     caption: "a pink flower surrounded by green leaves."
     width: 5952

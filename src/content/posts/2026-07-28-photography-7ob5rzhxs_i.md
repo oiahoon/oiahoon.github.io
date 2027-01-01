@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254304-6df393a4324b?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-07-28-photography-7ob5rzhxs_i/da9d3baa9994/1600.webp"
+    color: "#306b8b"
     alt: "屋檐下挂着一个风铃，后面是蓝天。"
     caption: "屋檐下挂着一个风铃，后面是蓝天。"
     width: 3888

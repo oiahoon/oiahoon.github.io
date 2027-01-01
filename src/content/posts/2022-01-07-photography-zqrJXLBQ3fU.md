@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1641569977814-0c292b2fae01?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-07-photography-zqrjxlbq3fu/a50c259cea50/1600.webp"
+    color: "#544b29"
     alt: "a table topped with a coffee pot next to a cup of coffee"
     caption: "a table topped with a coffee pot next to a cup of coffee."
     width: 3637

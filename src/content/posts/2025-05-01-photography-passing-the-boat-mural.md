@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892572-1c695f329e80?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-05-01-photography-passing-the-boat-mural/e73ea1feade8/1600.webp"
+    color: "#a7a4a5"
     alt: "一个孩子走过沙地，身后的墙上画着船和劳作的人。"
     caption: "一个孩子从画着船的墙边走过。"
     width: 4600

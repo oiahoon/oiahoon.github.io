@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1599230293818-1f8e1b1383cf?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-09-04-photography-1_r0bmgwizi/0e4fc5778fcd/1600.webp"
+    color: "#515151"
     alt: "grayscale photo of chain link fence"
     caption: "grayscale photo of chain link fence."
     width: 6000

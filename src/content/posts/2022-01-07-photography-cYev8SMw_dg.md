@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1641569505255-c2f678e94f1c?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-07-photography-cyev8smw_dg/995fdf0d6acd/1600.webp"
+    color: "#625f54"
     alt: "a stone building with a red door in front of it"
     caption: "a stone building with a red door in front of it."
     width: 3637

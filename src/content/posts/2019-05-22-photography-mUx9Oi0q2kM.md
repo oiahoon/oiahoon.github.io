@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1558530737-1a5aad5874f7?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-05-22-photography-mux9oi0q2km/e3a3344bc0ef/1600.webp"
+    color: "#525852"
     alt: "black point-and-shoot camera"
     caption: "black point-and-shoot camera."
     width: 4032

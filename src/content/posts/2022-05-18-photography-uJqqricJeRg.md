@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1652848087105-70afccda94ee?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-05-18-photography-ujqqricjerg/bee9990d0b5c/1600.webp"
+    color: "#495055"
     alt: "a woman sitting on a bench looking at her cell phone"
     caption: "The Lady in the window."
     width: 3637

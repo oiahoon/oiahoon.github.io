@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077639-97eb3f2bc53b?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-22-photography-x8ekwsisrrq/a995e0b65fc8/1600.webp"
+    color: "#655d58"
     alt: "从楼上往下看，两条路在楼角交会。"
     caption: "从楼上往下看，两条路在楼角交会。"
     width: 3888

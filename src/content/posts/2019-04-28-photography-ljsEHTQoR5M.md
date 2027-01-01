@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1556468282-52b7aa97e00a?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-04-28-photography-ljsehtqor5m/e6e73fa0b4eb/1600.webp"
+    color: "#4a564e"
     alt: "gray tabby cat on linen"
     caption: "gray tabby cat on linen."
     width: 6720

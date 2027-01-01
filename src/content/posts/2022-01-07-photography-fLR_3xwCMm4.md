@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1641569494129-1c1e986c1c08?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-07-photography-flr_3xwcmm4/6abda0f339c5/1600.webp"
+    color: "#87939a"
     alt: "a person is petting a cat on the street"
     caption: "a person is petting a cat on the street."
     width: 3637

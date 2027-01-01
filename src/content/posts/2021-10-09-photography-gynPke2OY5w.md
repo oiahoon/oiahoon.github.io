@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1633756821833-b0e312a84d56?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2021-10-09-photography-gynpke2oy5w/1a0c18bb51af/1600.webp"
+    color: "#4b5868"
     alt: "a person sitting on a dock looking at the water"
     caption: "Girl by the lake."
     width: 6000

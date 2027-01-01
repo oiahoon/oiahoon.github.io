@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169340-094a9333f25f?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-01-20-photography-mjc_qx_l6qq/accd0c9614a7/1600.webp"
+    color: "#262222"
     alt: "屋外的横梁上挂着几块腊肉。"
     caption: "屋外的横梁上挂着几块腊肉。"
     width: 3888

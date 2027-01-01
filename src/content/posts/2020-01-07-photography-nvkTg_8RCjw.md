@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1578417617951-8b302bde6d50?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-01-07-photography-nvktg_8rcjw/9dfcdfdb629a/1600.webp"
+    color: "#66696c"
     alt: "wine shop establishment"
     caption: "wine shop establishment."
     width: 6720

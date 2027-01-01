@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077700-8f6eaa6db74c?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-25-photography-ybyoyy3eq4s/9675c00c8037/1600.webp"
+    color: "#2e2d2d"
     alt: "有人搭扶梯下来，下面的地面正好有一片阳光。"
     caption: "有人搭扶梯下来，下面的地面正好有一片阳光。"
     width: 3888

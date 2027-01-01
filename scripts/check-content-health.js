@@ -138,7 +138,7 @@ function main() {
         pushIssue(issues.missingPhotographyGallery, file, 'published photography content must have gallery[0].src');
       }
 
-      if (!isDraft && usesUnsplash) {
+      if (!isDraft && (usesUnsplash || data.unsplash)) {
         const attribution = data.unsplash;
         const photoUrl = parsedUrl(attribution?.photoUrl);
         const profileUrl = parsedUrl(attribution?.profileUrl);
@@ -175,7 +175,9 @@ function main() {
             pushIssue(issues.missingPhotographyMetadata, file, `gallery[${index}] must include width and height`);
           }
         }
-        if (remoteUrl?.hostname === 'images.unsplash.com') {
+        if (!isDraft && remoteUrl?.hostname === 'images.unsplash.com') {
+          pushIssue(issues.invalidUnsplashUrls, file, `gallery[${index}] needs a local export from photos:prepare`);
+        } else if (remoteUrl?.hostname === 'images.unsplash.com') {
           const questionMarks = (src.match(/\?/g) || []).length;
           if (
             questionMarks !== 1 ||

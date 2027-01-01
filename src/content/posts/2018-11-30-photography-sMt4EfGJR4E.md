@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1543594240-6732e63d4f38?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-11-30-photography-smt4efgjr4e/895560e14ccf/1600.webp"
+    color: "#584a40"
     alt: "short-fur gray cat on floor"
     caption: "kiki."
     width: 5794

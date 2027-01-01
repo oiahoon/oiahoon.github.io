@@ -5,6 +5,7 @@ import {
   cameraData,
   frontmatterFor,
   imageBase,
+  missingPhotosFrom,
   parseArgs,
   summarizeExifCoverage,
   upsertCameraBlock,
@@ -121,4 +122,11 @@ test("summarizeExifCoverage reports partial archive coverage", () => {
       models: { "Leica M11": 2 },
     },
   );
+});
+
+test("sync skips local works by Unsplash ID and legacy drafts by URL", () => {
+  const existing = { ids: new Set([samplePhoto.id]), bases: new Set(["https://images.unsplash.com/legacy"]) };
+  const draft = { id: "old", urls: { raw: "https://images.unsplash.com/legacy?ixid=token" } };
+  const fresh = { ...samplePhoto, id: "new" };
+  assert.deepEqual(missingPhotosFrom([samplePhoto, draft, fresh], existing), [fresh]);
 });

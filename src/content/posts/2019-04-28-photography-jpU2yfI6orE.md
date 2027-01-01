@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1556468318-38f0b15d0e46?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2019-04-28-photography-jpu2yfi6ore/c73197cb26f6/1600.webp"
+    color: "#3e4a42"
     alt: "gray tabby cat"
     caption: "gray tabby cat."
     width: 5810

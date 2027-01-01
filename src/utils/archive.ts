@@ -1,3 +1,4 @@
+import { photoUrl } from './responsive-images';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { absolute, authorFor, recordedLocation } from './seo';
 
@@ -37,6 +38,6 @@ export function archiveItem(post: Post) {
     author: author.name, byline: data.author, date: data.date, updated: data.updated,
     lang: data.lang, tags: data.tags, location: recordedLocation(data.location),
     camera: data.camera, source: data.unsplash?.photoUrl,
-    images: data.gallery?.map(({ src, alt, caption }) => ({ src: absolute(src), alt, caption })),
+    images: data.gallery?.map(({ src, alt, caption }) => ({ src: absolute(photoUrl(src)), alt, caption })),
   };
 }

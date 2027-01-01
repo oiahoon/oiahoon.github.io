@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254362-1ca1d064e072?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-01-01-photography-szdo3t3crua/5984fb7284a8/1600.webp"
+    color: "#6f6252"
     alt: "隔着磨砂玻璃，只看见人影和几块颜色。"
     caption: "隔着磨砂玻璃，只看见人影和几块颜色。"
     width: 4600

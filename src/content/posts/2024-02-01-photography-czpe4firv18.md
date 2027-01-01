@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254318-a42e6340f426?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-02-01-photography-czpe4firv18/6a301f23b938/1600.webp"
+    color: "#514e4f"
     alt: "雨夜里，街对面的入口还亮着灯。"
     caption: "雨夜里，街对面的入口还亮着灯。"
     width: 3089

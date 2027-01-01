@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892574-c65499994a67?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-05-01-photography-mountains-on-the-facade/3d8aab5995f7/1600.webp"
+    color: "#a3aaac"
     alt: "双重曝光中，山脊和树影叠在高楼规整的窗格上。"
     caption: "这张用了双重曝光，把山和楼叠在了一起。"
     width: 4600

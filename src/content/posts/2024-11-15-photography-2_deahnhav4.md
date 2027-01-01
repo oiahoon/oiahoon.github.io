@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987388-03d012fffb7f?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-11-15-photography-2_deahnhav4/71afd53afed4/1600.webp"
+    color: "#4e5355"
     alt: "一群羊在坡上低头吃草。"
     caption: "一群羊在坡上低头吃草。"
     width: 3888

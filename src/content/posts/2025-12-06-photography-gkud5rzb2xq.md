@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077627-4a7c78008712?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-12-06-photography-gkud5rzb2xq/cc1368ccd4d1/1600.webp"
+    color: "#635959"
     alt: "树叶转红了，隔着水能看到它们的倒影。"
     caption: "树叶转红了，隔着水能看到它们的倒影。"
     width: 3888

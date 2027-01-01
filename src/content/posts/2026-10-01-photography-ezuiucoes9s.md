@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169337-7b3a2999469c?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-10-01-photography-ezuiucoes9s/f90034dbba5d/1600.webp"
+    color: "#4d4d4d"
     alt: "猫躺在石板上，身边有一块阳光。"
     caption: "猫躺在石板上，身边有一块阳光。"
     width: 3130

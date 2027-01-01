@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077641-940e15c1ba32?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-12-13-photography-tmthqshelp4/8c7c4039c37d/1600.webp"
+    color: "#292422"
     alt: "几片干叶子浮在深色的水面上。"
     caption: "几片干叶子浮在深色的水面上。"
     width: 3888

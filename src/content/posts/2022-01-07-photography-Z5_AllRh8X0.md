@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1641569693189-48b44588743e?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-01-07-photography-z5_allrh8x0/584feed6cbbd/1600.webp"
+    color: "#768087"
     alt: "a curved road in the middle of a wooded area"
     caption: "a curved road in the middle of a wooded area."
     width: 2433

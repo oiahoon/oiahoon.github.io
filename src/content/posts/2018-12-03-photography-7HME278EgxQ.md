@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1543806296-da8a52f2aa71?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-12-03-photography-7hme278egxq/a0eefb2ec228/1600.webp"
+    color: "#adb7b6"
     alt: "silver bullseye tabby cat"
     caption: "silver bullseye tabby cat."
     width: 4480

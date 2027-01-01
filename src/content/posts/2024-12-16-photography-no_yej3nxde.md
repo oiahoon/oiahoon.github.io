@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987395-29e6b7b4a1cc?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-16-photography-no_yej3nxde/2dae3426478d/1600.webp"
+    color: "#554e49"
     alt: "天快黑了，从网格后面还能看见晴空塔。"
     caption: "天快黑了，从网格后面还能看见晴空塔。"
     width: 3888

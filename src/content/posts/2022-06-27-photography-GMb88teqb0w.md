@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1656307965980-a465f4548ede?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-06-27-photography-gmb88teqb0w/382579819b7a/1600.webp"
+    color: "#97aa94"
     alt: "a farm with houses and trees"
     caption: "a farm with houses and trees."
     width: 3637

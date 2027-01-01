@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169346-f40040aca54e?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-07-26-photography-qf8buovhp1i/0dc0995eca47/1600.webp"
+    color: "#636670"
     alt: "隔着海拍到一座山，云压得很低。"
     caption: "隔着海拍到一座山，云压得很低。"
     width: 3888

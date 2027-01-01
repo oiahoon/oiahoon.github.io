@@ -8,7 +8,8 @@ tags:
   - "Transit"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169354-287ec0621d2d?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-06-01-photography-ivpkcsmw0es/9f1bba881af6/1600.webp"
+    color: "#3e3029"
     alt: "车厢门上有一扇椭圆小窗，外面亮着。"
     caption: "车厢门上有一扇椭圆小窗，外面亮着。"
     width: 4600

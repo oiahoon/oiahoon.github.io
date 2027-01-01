@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1665218841602-e60c18a0e17a?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-10-08-photography-u4pvqbioakk/358cc6129fb0/1600.webp"
+    color: "#403334"
     alt: "a person standing on a beach"
     caption: "a person standing on a beach."
     width: 5952

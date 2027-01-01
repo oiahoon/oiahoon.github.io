@@ -19,6 +19,7 @@ const postsCollection = defineCollection({
     type: z.enum(['article', 'photography']).default('article'),
     gallery: z.array(z.object({
       src: z.string(),
+      color: z.string().regex(/^#[a-f0-9]{6}$/i).optional(),
       alt: z.string().optional(),
       caption: z.string().optional(),
       width: z.number().optional(),
@@ -116,11 +117,11 @@ const postsCollection = defineCollection({
       }
     });
 
-    if (usesUnsplash && !data.unsplash) {
+    if (usesUnsplash) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        path: ['unsplash'],
-        message: 'published Unsplash photography needs attribution metadata',
+        path: ['gallery'],
+        message: 'Use photos:prepare on your own export before publishing an Unsplash draft',
       });
     }
   }),

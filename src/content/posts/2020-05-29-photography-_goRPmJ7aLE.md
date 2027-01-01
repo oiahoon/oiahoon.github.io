@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1590730611463-e6ad002543c6?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-05-29-photography-_gorpmj7ale/782dc7ecd54c/1600.webp"
+    color: "#3f4340"
     alt: "silhouette of electric tower during sunset"
     caption: "silhouette of electric tower during sunset."
     width: 4032

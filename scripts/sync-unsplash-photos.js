@@ -312,13 +312,15 @@ description: ${yamlString(caption)}
 `;
 }
 
-function existingUnsplashImageBases() {
+function existingUnsplashImages() {
+  const ids = new Set();
   const bases = new Set();
   const files = fs.readdirSync(postsDir).filter((file) => /\.mdx?$/.test(file));
 
   for (const file of files) {
     const raw = fs.readFileSync(path.join(postsDir, file), "utf8");
     const { data } = matter(raw);
+    if (data.unsplash?.id) ids.add(data.unsplash.id);
     const gallery = Array.isArray(data.gallery) ? data.gallery : [];
     for (const item of gallery) {
       const base = imageBase(item?.src);
@@ -326,7 +328,11 @@ function existingUnsplashImageBases() {
     }
   }
 
-  return bases;
+  return { ids, bases };
+}
+
+function missingPhotosFrom(photos, { ids, bases }) {
+  return photos.filter(photo => !ids.has(photo.id) && !bases.has(imageBase(photo.urls?.raw)));
 }
 
 async function apiRequest(pathname, accessKey) {
@@ -479,14 +485,12 @@ async function main() {
     return;
   }
 
-  const existingBases = existingUnsplashImageBases();
+  const existing = existingUnsplashImages();
   const profilePhotos = await fetchProfilePhotos(username, accessKey);
   const validPhotos = profilePhotos.filter((photo) =>
     imageBase(photo.urls?.raw),
   );
-  const allMissingPhotos = validPhotos.filter(
-    (photo) => !existingBases.has(imageBase(photo.urls?.raw)),
-  );
+  const allMissingPhotos = missingPhotosFrom(validPhotos, existing);
   const missingPhotos = allMissingPhotos.slice(0, options.limit);
   const created = [];
   let downloadEvents = 0;
@@ -541,6 +545,7 @@ if (isMain) {
 }
 
 export {
+  missingPhotosFrom,
   buildImageUrl,
   cameraData,
   frontmatterFor,

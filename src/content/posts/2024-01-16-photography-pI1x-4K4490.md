@@ -7,12 +7,12 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1705368041778-926f2a0045f8?ixid=M3w4MjA3NjB8MHwxfGFsbHx8fHx8fHx8fDE3NjEyNjE1Njd8&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80
+  - src: "/photos/works/2024-01-16-photography-pi1x-4k4490/0831bde1e2d3/1600.webp"
+    color: "#888888"
     alt: 黑白胶片质感的街景中，两位骑车人被慢门拉成模糊影子
     caption: 慢门把骑车人的身体和车轮拉开，街面只剩下黑白颗粒、速度和一点方向感。
-    width: 1200
-    height: 800
+    width: 6305
+    height: 4181
 camera:
   model: 'NORITSU KOKI, QSS-32_33'
 location: Japan

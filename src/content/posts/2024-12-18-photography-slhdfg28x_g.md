@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987391-765af03471a6?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-18-photography-slhdfg28x_g/ef1580eab647/1600.webp"
+    color: "#606368"
     alt: "海浪拍上岸边的礁石。"
     caption: "海浪拍上岸边的礁石。"
     width: 3888

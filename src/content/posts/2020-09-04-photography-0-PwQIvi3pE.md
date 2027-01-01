@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1599230096401-abf4f68ab4e5?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-09-04-photography-0-pwqivi3pe/6c39f4e775af/1600.webp"
+    color: "#4b575a"
     alt: "green mountains under white clouds during daytime"
     caption: "green mountains under white clouds during daytime."
     width: 6000

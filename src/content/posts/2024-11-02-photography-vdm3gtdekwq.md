@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987392-3c621dbc06fe?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-11-02-photography-vdm3gtdekwq/3be5f2e8e8c9/1600.webp"
+    color: "#2c2b2c"
     alt: "天快黑了，楼旁的吊车还露在云底下。"
     caption: "天快黑了，楼旁的吊车还露在云底下。"
     width: 3888

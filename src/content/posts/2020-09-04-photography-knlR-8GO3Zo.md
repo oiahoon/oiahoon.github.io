@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1599230010441-636b7f269055?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-09-04-photography-knlr-8go3zo/6bc105e9860d/1600.webp"
+    color: "#4e5857"
     alt: "green trees and green grass field under white clouds and blue sky during daytime"
     caption: "green trees and green grass field under white clouds and blue sky during daytime."
     width: 6000

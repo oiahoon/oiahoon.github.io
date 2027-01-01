@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1530708780517-cc640cf05561?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-07-04-photography-qocsp_l-o4m/64b3a4eed4b3/1600.webp"
+    color: "#3d554a"
     alt: "deer in between posts"
     caption: "The glance from the forest."
     width: 5965

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1530448954506-e733eff1e941?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-07-01-photography-atmkzf8p-ms/3e003706e451/1600.webp"
+    color: "#71857f"
     alt: "man and woman standing in front of pedestrian line"
     caption: "man and woman standing in front of pedestrian line."
     width: 6522

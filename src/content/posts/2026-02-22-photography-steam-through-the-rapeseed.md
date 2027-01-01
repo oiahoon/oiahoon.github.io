@@ -6,7 +6,8 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892570-5e852ccb9a84?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-02-22-photography-steam-through-the-rapeseed/885d55b979f2/1600.webp"
+    color: "#5d5f48"
     alt: "冒着白色蒸汽的小火车从大片黄色油菜花之间转弯。"
     caption: "小火车冒着白汽，从油菜花田里开过。"
     width: 3888

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1633756521650-ccaa309214a2?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2021-10-09-photography-wp06pk_jtjo/7f50b4298321/1600.webp"
+    color: "#27221e"
     alt: "a close up of a leaf with drops of water on it"
     caption: "Drops of water on withered lotus leaves."
     width: 6000

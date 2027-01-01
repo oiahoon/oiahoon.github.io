@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077642-e0968b2c32ce?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-09-27-photography-tdzsvxfou_a/168dfcc700de/1600.webp"
+    color: "#4a5261"
     alt: "山谷里都是云，两边的山坡还看得见。"
     caption: "山谷里都是云，两边的山坡还看得见。"
     width: 3888

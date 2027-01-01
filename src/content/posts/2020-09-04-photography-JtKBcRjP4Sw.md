@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1599229783832-17a049988ea9?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-09-04-photography-jtkbcrjp4sw/07b3fcd2843d/1600.webp"
+    color: "#5b7b85"
     alt: "white boat on sea under blue sky and white clouds during daytime"
     caption: "white boat on sea under blue sky and white clouds during daytime."
     width: 6000

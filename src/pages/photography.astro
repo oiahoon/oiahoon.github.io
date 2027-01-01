@@ -130,6 +130,7 @@ function filterGroups(photo: typeof sorted[number]) {
                     >
                       <ProgressiveImage
                         src={image.src}
+                        color={image.color}
                         alt={image.alt || title}
                         class="contact-card__image"
                         loading={index === 0 ? 'eager' : 'lazy'}

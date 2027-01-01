@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675077636-712e22aea7c1?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2025-03-21-photography-mlh5mqtgmou/a608fbd75bd8/1600.webp"
+    color: "#595553"
     alt: "几个人踩着河里的石墩过去。"
     caption: "几个人踩着河里的石墩过去。"
     width: 3888

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1635484957718-9550d2d18d6a?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2021-10-29-photography-oztfopnb2fm/03e57693caa0/1600.webp"
+    color: "#a08e73"
     alt: "a tree in front of a window with a shelf on it"
     caption: "The front desk of the coffee shop was empty."
     width: 3637

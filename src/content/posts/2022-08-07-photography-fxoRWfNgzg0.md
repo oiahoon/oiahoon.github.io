@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1659890135536-3b05a5e9a8f7?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2022-08-07-photography-fxorwfngzg0/120a0484bf2d/1600.webp"
+    color: "#292a28"
     alt: "a cup of coffee with whipped cream and a spoon on a table"
     caption: "a cup of coffee with whipped cream and a spoon on a table."
     width: 5952

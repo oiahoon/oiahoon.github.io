@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "photos:prepare": "node scripts/prepare-photo.mjs",
     "photos:sync": "node scripts/sync-photos.js",
     "photos:unsplash:sync": "node --env-file-if-exists=.env scripts/sync-unsplash-photos.js",
     "photos:exif:audit": "node scripts/sync-unsplash-photos.js --audit-exif",
@@ -21,7 +22,7 @@
     "new:post": "node scripts/new-content.js post",
     "new:photo": "node scripts/new-content.js photo",
     "check:archive": "node scripts/check-archive.mjs",
-    "backup:private": "npm run build && npm run check:archive && node scripts/private-snapshot.mjs",
+    "backup:private": "PUBLIC_PHOTO_ORIGIN= npm run build && npm run check:archive && node scripts/private-snapshot.mjs",
     "check:ui": "node scripts/check-ui.mjs",
     "check:security": "npm audit --audit-level=moderate"
   },

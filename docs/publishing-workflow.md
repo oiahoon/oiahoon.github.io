@@ -96,19 +96,13 @@ git push origin master
 
 ## 发布摄影作品
 
-### 1. 将公开作品上传到 Unsplash
+### 1. 准备自己的照片
 
-摄影作品默认由 Unsplash 托管，仓库不重复保存原图。先在 Unsplash 网页或 App 上传照片，并完成标题、描述、地点和 EXIF 信息。只上传愿意按 Unsplash 授权公开的作品；原始文件仍应保存在自己的照片库或备份中。
-
-首次同步前：
-
-1. 在 Unsplash Developer 页面创建应用并取得 Access Key。
-2. 复制 `.env.example` 为 `.env`。
-3. 填写 `UNSPLASH_ACCESS_KEY`；如果账号不是 `onice`，同时修改 `UNSPLASH_USERNAME`。
-
-`.env` 已被 Git 忽略，Access Key 不会提交到仓库。
+相册默认从本站读取网页尺寸的照片。原片和高质量导出文件放在仓库外，并另做私人备份。想同时在 Unsplash 展示的作品可独立上传，在博客保留作品链接、作者主页和署名。不使用 Unsplash 时可直接用 `npm run new:photo` 建稿，跳到第 3 步。
 
 ### 2. 手动增量同步
+
+首次同步前在 Unsplash Developer 页面创建应用并取得 Access Key。复制 `.env.example` 为 `.env`，填写 `UNSPLASH_ACCESS_KEY` 和 `UNSPLASH_USERNAME`（默认 onice）。`.env` 已由 Git 忽略，密钥只用于本机同步。
 
 同步不会在 `npm run build`、Git push 或定时任务中自动运行。上传新照片后，由发布者显式执行：
 
@@ -141,9 +135,17 @@ npm run photos:unsplash:sync -- --backfill-exif --limit=40
 
 回填只会补充现有 Markdown 的 `camera` 区块，不会覆盖已有机型、删除内容或触发下载追踪。
 
-脚本通过 Unsplash 官方 API 分页读取账号照片，以原始图片路径去重，只为新增照片生成 `draft: true` 的 Markdown；不会覆盖或删除已有内容。图片 URL 保留 API 返回的 `ixid`，并添加响应式图片需要的格式、宽度和质量参数。正式写入新作品时，脚本还会调用 Unsplash 的下载追踪端点。
+脚本通过 Unsplash 官方 API 分页读取账号照片，先按作品 ID 去重，兼容没有 ID 的旧图床路径，只为新增照片生成 `draft: true` 的 Markdown；不会覆盖或删除已有内容。图片 URL 保留 API 返回的 `ixid`，并添加响应式图片需要的格式、宽度和质量参数。正式写入新作品时，脚本还会调用 Unsplash 的下载追踪端点。
 
-### 3. 审阅并发布草稿
+### 3. 从自己的导出文件生成网页图
+
+```bash
+npm run photos:prepare -- /path/to/your-export.jpg photo-slug
+```
+
+输入照片按正确朝向至少宽 1600 像素，建议 2400 或以上。每张图用独立的小写英文、数字、连字符或下划线标识。生成的 `public/photos/works/<slug>/<hash>/` 只含去除 EXIF 的网页图，保留比例并转换成 sRGB。生成过程不会连接 Unsplash。将命令输出的 src、width、height、color 填入草稿对应的 gallery 条目，替换草稿预览网址，保留 alt、caption 与 unsplash 字段。公开目录会整个部署，确认可公开后再生成，重新处理时清理不再引用的旧目录。勿提交私人原件。
+
+列表和详情按需选用 448、768、1152 或 1600 像素宽的 AVIF。不支持 AVIF 时用 448 或 1600 像素的 WebP。打开灯箱时才请求 2400 像素的 AVIF，源文件不足时使用 1600 像素版本。可公开的相机信息仍由稿件提供。
 
 同步后打开新生成的 `src/content/posts/*.md`，检查并完善：
 
@@ -154,7 +156,11 @@ npm run photos:unsplash:sync -- --backfill-exif --limit=40
 
 确认无误后再把 `draft: true` 改为 `draft: false`。
 
-如需发布不适合上传 Unsplash 的本地图片，仍可使用 `npm run photos:sync`。它读取 `public/photos/`、压缩大图、提取 EXIF 并生成本地摄影草稿；这是备用流程，不是默认流程。
+发布前运行 `npm run check:content-health`、`npm run build`、`npm run check:archive` 和 `npm run check:ui`。构建会拒绝直接发布 Unsplash 的 API 预览图，归档检查会核实公开目录中的文件及内容指纹。
+
+#### 将来迁移到 R2
+
+先把 `public/photos/works/` 原样复制到桶的 `photos/works/` 前缀，保留文件名、路径及 image/avif 和 image/webp 类型。指纹目录可设置 `Cache-Control: public, max-age=31536000, immutable`。通过自有 HTTPS 域名核对文件后，设置构建变量 `PUBLIC_PHOTO_ORIGIN=https://img.example.com` 并重新构建，值不带子路径。相册、灯箱、分享预览、结构化数据、归档和图片站点地图会一起切换。保留仓库副本和原站地址，清空变量重新构建即可回退。若将来要移除仓库副本，先为归档检查和私有备份增加从独立存储恢复文件的步骤。
 
 ### 4. 摄影 frontmatter 参考
 
@@ -166,9 +172,12 @@ tags:
   - 摄影
 type: photography
 gallery:
-  - src: "/photos/example.jpg"
-    alt: 摄影作品
-    caption: 可选说明
+  - src: "/photos/works/photo-slug/012345abcdef/1600.webp"
+    width: 4000
+    height: 3000
+    color: "#494e51"
+    alt: 夜色中的街道和一扇亮灯的窗
+    caption: 下班路上
 camera:
   model: "Camera Model"
   lens: "Lens Model"
@@ -197,7 +206,7 @@ description: 摄影作品。
 
 必须检查：
 
-- Unsplash 图片 URL 是否只有一个 `?`，并包含格式、宽度和质量参数。
+- 摄影草稿中的 Unsplash 预览地址是否已替换为自己的网页图。
 - Unsplash 来源和摄影师链接是否完整。
 - `gallery[0]` 是否存在。
 - 图片体积是否过大。

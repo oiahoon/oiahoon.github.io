@@ -49,9 +49,9 @@ npm run check:security
 - Untitled photography is allowed.
 - No visible or metadata fallback may show `undefined`, `null`, or forced `未命名作品`.
 - Large local images should be compressed or flagged.
-- Unsplash is the default host for public photography; syncing is manual and incremental, never part of build or deploy.
-- Unsplash-hosted published works need attribution metadata and normalized image URLs.
-- Local `public/photos/` publishing remains an explicit fallback for work that should not be uploaded to Unsplash.
+- Use `npm run photos:prepare -- /path/to/export.jpg photo-slug` on the owner's private export. Commit only the generated public variants and approved metadata.
+- Keep Unsplash IDs, attribution and source links. API sync is manual and creates drafts only. Replace the remote gallery URL before publishing.
+- Store relative /photos/works/ paths in content. PUBLIC_PHOTO_ORIGIN only changes the deployment origin. See docs/publishing-workflow.md.
 
 ## Related Docs
 

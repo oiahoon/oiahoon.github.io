@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1515376044588-dae543fc2e67?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-01-08-photography-npbwlzegy7o/cbc32b775585/1600.webp"
+    color: "#c7cdc4"
     alt: "close-up photography of red fruits"
     caption: "close-up photography of red fruits."
     width: 5472

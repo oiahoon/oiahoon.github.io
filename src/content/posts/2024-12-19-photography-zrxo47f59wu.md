@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674987391-a597d5b5bf9a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2024-12-19-photography-zrxo47f59wu/d5ec91dd0319/1600.webp"
+    color: "#3f100a"
     alt: "一排红色鸟居下面，有人往前走。"
     caption: "一排红色鸟居下面，有人往前走。"
     width: 3888

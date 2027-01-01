@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254371-1afa4a5f60b3?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2023-09-01-photography-ol4pb29zkdo/bfb4e4598799/1600.webp"
+    color: "#a0a0a0"
     alt: "猫坐在窗帘前，背后的光照进来。"
     caption: "猫坐在窗帘前，背后的光照进来。"
     width: 4600

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1593964438007-59959dd36a04?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-07-05-photography-u_iyq6iqxr4/378862619bff/1600.webp"
+    color: "#353535"
     alt: "grayscale photo of flower in bloom"
     caption: "grayscale photo of flower in bloom."
     width: 3360

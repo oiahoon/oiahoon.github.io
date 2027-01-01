@@ -7,7 +7,8 @@ tags:
   - 胶片
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794674892661-8936bb1b442a?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-10-01-photography-child-on-a-scooter/0630bde5b810/1600.webp"
+    color: "#696969"
     alt: "一个孩子趴在停在窄巷边的电动车座位上，双脚抬起。"
     caption: "一个孩子趴在电动车座位上。"
     width: 3130

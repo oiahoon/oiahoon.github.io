@@ -7,7 +7,8 @@ tags:
   - "胶片"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675254313-b1a5d08df0e1?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2022-12-29-photography-xtcw9y5x-og/9985b952e498/1600.webp"
+    color: "#79807e"
     alt: "一辆蓝色小巴停在雪地里。"
     caption: "一辆蓝色小巴停在雪地里。"
     width: 3089

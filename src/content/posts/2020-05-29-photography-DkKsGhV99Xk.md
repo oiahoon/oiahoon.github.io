@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1590730531231-52a622bd61bc?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2020-05-29-photography-dkksghv99xk/7728e1a1cd0c/1600.webp"
+    color: "#090706"
     alt: "man in white and blue checkered dress shirt driving car during night time"
     caption: "man in white and blue checkered dress shirt driving car during night time."
     width: 6000

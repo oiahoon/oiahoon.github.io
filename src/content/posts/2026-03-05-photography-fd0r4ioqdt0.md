@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169354-6677900e6fdc?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-03-05-photography-fd0r4ioqdt0/5abbae68e63c/1600.webp"
+    color: "#4a4439"
     alt: "黄色的共享单车停得满满当当。"
     caption: "黄色的共享单车停得满满当当。"
     width: 3888

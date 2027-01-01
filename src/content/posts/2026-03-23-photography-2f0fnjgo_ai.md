@@ -6,7 +6,8 @@ tags:
   - "摄影"
 type: photography
 gallery:
-  - src: "https://images.unsplash.com/photo-1794675169346-a142b5f6d84f?ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&auto=format&fit=max&w=1600&q=80"
+  - src: "/photos/works/2026-03-23-photography-2f0fnjgo_ai/dfaf6b1bd60f/1600.webp"
+    color: "#575558"
     alt: "有人坐在公园里画画，身后有人经过。"
     caption: "有人坐在公园里画画，身后有人经过。"
     width: 3888

@@ -9,8 +9,8 @@ tags:
 lang: zh
 type: photography
 gallery:
-  - src: >-
-      https://images.unsplash.com/photo-1515342263098-0f86bc439108?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=80
+  - src: "/photos/works/2018-01-07-photography-a2m-widzlla/eb56f3f8ec00/1600.webp"
+    color: "#0f6286"
     alt: "green trees and plants under blue clear sky during daytime"
     caption: "green trees and plants under blue clear sky during daytime."
     width: 4564
