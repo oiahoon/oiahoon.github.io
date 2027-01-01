@@ -24,11 +24,11 @@ const structuredData = jsonLD({
       <p class="eyebrow">Timeline</p>
       <h1>时间线</h1>
       <nav aria-label="按主题阅读">
-        {groups.filter(group => group.posts.every(p => p.data.type === 'article')).map(group => (
+        {groups.filter(group => group.posts.some(p => p.data.type === 'article')).map(group => (
           <section>
             <h2>{group.title}</h2>
             <ol>
-              {group.posts.map(p => <li><a href={permalink(p.id)}>{p.data.title}</a></li>)}
+              {group.posts.map(p => <li><a href={permalink(p.id)}>{p.data.type === 'photography' && '摄影 · '}{p.data.title}</a></li>)}
             </ol>
           </section>
         ))}

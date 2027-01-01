@@ -1,13 +1,14 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { markdownPath } from '../../utils/archive';
+import { featured, markdownPath, relatedWorks, permalink } from '../../utils/archive';
 import PostLayout from '../../layouts/PostLayout.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const groups = featured(posts);
   return posts.map(post => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, related: relatedWorks(post.id, groups).map(permalink) },
   }));
 }
 
@@ -34,6 +35,7 @@ const { Content } = await render(post);
 <PostLayout
   {...post.data}
   slug={post.id}
+  related={Astro.props.related}
   markdown={markdownPath(post)}
   previousPhoto={previousPhoto ? {
     slug: previousPhoto.id,

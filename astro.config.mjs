@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -13,8 +13,25 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
+    {
+      name: 'indexnow-verification',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          if (process.env.VERCEL_ENV !== 'production') return;
+          const key = process.env.INDEXNOW_KEY;
+          if (!key) return;
+          if (!/^[a-f0-9]{48}$/.test(key)) throw Error('Invalid IndexNow verification value');
+          writeFileSync(new URL(key + '.txt', dir), key);
+        },
+      },
+    },
     sitemap({
-      filter: url => new URL(url).pathname !== '/offline/',
+      // Use the same robots directive the crawler will see, including dynamic tags.
+      filter(url) {
+        const path = decodeURIComponent(new URL(url).pathname);
+        const page = readFileSync('dist' + path + 'index.html', 'utf8');
+        return !page.includes('<meta name="robots" content="noindex');
+      },
       serialize(item) {
         // A deployment is not an editorial update. Omit dates we can't substantiate.
         works ??= new Map(JSON.parse(readFileSync('dist/archive.json', 'utf8')).items

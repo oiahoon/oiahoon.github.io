@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import SiteAnalytics from '../components/SiteAnalytics.astro';
 import { ClientRouter } from 'astro:transitions';
 import { authorFor, person, generateWebsiteStructuredData } from '../utils/seo';
 
@@ -11,6 +12,7 @@ export interface Props {
   structuredData?: string;
   author?: string;
   markdown?: string;
+  noindex?: boolean;
   themeMode?: 'system' | 'locked-dark';
 }
 
@@ -63,7 +65,7 @@ const websiteStructuredData = Astro.url.pathname === '/' ? generateWebsiteStruct
   <meta name="description" content={seoDescription} />
   <meta name="generator" content={Astro.generator} />
   <meta name="author" content={authorFor(Astro.props.author || person.name).name} />
-  <meta name="robots" content={Astro.url.pathname === '/offline/' ? 'noindex, follow' : 'index, follow'} />
+  <meta name="robots" content={Astro.props.noindex || Astro.url.pathname === '/offline/' ? 'noindex, follow' : 'index, follow'} />
   
   <!-- Open Graph -->
   <meta property="og:type" content={Astro.props.author && themeMode !== 'locked-dark' ? 'article' : 'website'} />
@@ -266,6 +268,7 @@ const websiteStructuredData = Astro.url.pathname === '/' ? generateWebsiteStruct
       window.addEventListener('pageshow', clearNavigationFeedback);
     })();
   </script>
+  {process.env.VERCEL_ENV === 'production' && <SiteAnalytics />}
 </body>
 </html>
 

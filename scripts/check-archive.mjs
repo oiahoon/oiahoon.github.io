@@ -15,6 +15,23 @@ const links = new Set(sitemap);
 assert.equal(sitemap.length, links.size);
 assert(!links.has(site + 'about') && links.has(site + 'about/'));
 assert(!links.has(site + 'offline/'));
+const tagCounts = new Map();
+for (const item of items) for (const tag of new Set(item.tags)) {
+  tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+}
+const paths = new Set(sitemap.map(url => decodeURIComponent(new URL(url).pathname)));
+const htmlFiles = readdirSync('dist', { recursive: true }).filter(file => file.endsWith('index.html'));
+for (const file of htmlFiles) {
+  const path = '/' + file.slice(0, -'index.html'.length);
+  const tag = path.match(/^\/tags\/([^/]+)\/$/)?.[1];
+  const skip = path === '/offline/' || path.startsWith('/page/') || (tag && tagCounts.get(tag) === 1);
+  assert.equal(paths.has(path), !skip, 'Sitemap drift: ' + path);
+  const html = read(file);
+  assert(html.includes('<meta name="robots" content="' + (skip ? 'noindex' : 'index') + ', follow"'), path);
+  if (path.startsWith('/posts/')) assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path);
+}
+assert(read('about/index.html').includes('href="/portfolio/"'));
+console.log('Verified indexing directives on', htmlFiles.length, 'pages.');
 assert(read('offline/index.html').includes('noindex'));
 assert.equal(ld(read('about/index.html')).mainEntity['@id'], author['@id']);
 assert.equal(ld(read('index.html')).author['@id'], author['@id']);
@@ -24,6 +41,7 @@ for (const [, year] of timeline.matchAll(/href="\/photography\/#year-(\d+)"/g)) 
   assert(photos.includes('id="year-' + year + '"'), year);
 }
 const ids = new Set(items.map(p => p.id));
+const byId = new Map(items.map(p => [p.id, p]));
 const directory = readdirSync('dist/posts', { withFileTypes: true });
 assert.deepEqual(new Set(directory.filter(p => p.isDirectory()).map(p => p.name)), ids);
 assert.equal(directory.filter(p => p.name.endsWith('.md')).length, items.filter(p => p.markdown).length);
@@ -39,6 +57,12 @@ for (const item of items) {
   assert.equal(meta.author.name, item.author);
   assert.equal(meta.dateModified, item.updated);
   assert.equal(meta.url, item.url);
+  assert.equal(meta.mainEntityOfPage['@id'], item.url);
+  assert.deepEqual(meta.mainEntityOfPage.relatedLink ?? [], item.related.map(id => site + 'posts/' + id + '/'));
+  for (const id of item.related) {
+    assert(id !== item.id && byId.get(id)?.related.includes(item.id), id);
+  }
+  if (item.type === 'article') assert(read('llms.txt').includes('(' + item.url + ')'));
   if (item.type === 'photography') {
     assert.equal(meta['@type'], 'Photograph');
     assert.equal(meta.sameAs, item.source);

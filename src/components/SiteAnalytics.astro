@@ -1,0 +1,19 @@
+<script>
+  import { inject, pageview } from '@vercel/analytics';
+
+  // Astro swaps the document head. Load the provider once, then count completed navigations.
+  if (location.origin === 'https://notes.miaowu.org') {
+    inject({
+      framework: 'astro',
+      disableAutoTrack: true,
+      mode: 'production',
+      beforeSend(event) {
+        const url = new URL(event.url);
+        return { ...event, url: url.origin + url.pathname };
+      },
+    }, import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG);
+    document.addEventListener('astro:page-load', () => {
+      pageview({ path: location.pathname });
+    });
+  }
+</script>

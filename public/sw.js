@@ -47,7 +47,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   if (request.method !== 'GET') return;
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/_vercel/')) return;
   // Fingerprinted photos use the browser cache. Avoid duplicating a whole album here.
   if (url.pathname === '/sw.js' || url.pathname.startsWith('/photos/works/')) return;
 

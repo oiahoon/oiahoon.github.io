@@ -8,6 +8,7 @@ import UiIcon from '../components/UiIcon.astro';
 
 export interface Props {
   markdown?: string;
+  related?: string[];
   title: string;
   subtitle?: string;
   author: string;
@@ -55,6 +56,9 @@ const readingPairs: Record<string, string> = {
   '2026-12-28-whose-time-does-ai-save': '2026-12-31-will-i-be-an-exception',
   '2026-05-01-spec-driven-development-for-ai': '2026-05-01-agentic-coding-context-system',
   'briefly-talk-about-agile-n-scrum': '2026-12-28-whose-time-does-ai-save',
+  '2026-12-30-aching': '2026-12-28-before-moving-to-the-us',
+  '2026-12-31-will-i-be-an-exception': '2026-12-30-aching',
+  '2026-05-01-agentic-coding-context-system': '2026-12-28-whose-time-does-ai-save',
   'install-docker-on-mac': 'docker-clean-up-commands',
 };
 const nextSlug = type === 'article' && slug ? readingPairs[slug] : undefined;
@@ -71,6 +75,7 @@ const structuredData = generateBlogPostStructuredData({
   lang, gallery, location, unsplash,
   image: previewImage || undefined,
   url: postUrl,
+  related: Astro.props.related,
   tags,
   type,
 });

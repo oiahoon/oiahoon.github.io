@@ -31,7 +31,7 @@ function firstImage(post: typeof posts[number]) {
 }
 ---
 
-<SpotlightLayout title={`标签: ${tag} | Joey's Notes`} description={`查看所有标记为 "${tag}" 的内容`}>
+<SpotlightLayout noindex={posts.length < 2} title={`标签: ${tag} | Joey's Notes`} description={`查看所有标记为 "${tag}" 的内容`}>
   <section class="section-gap tag-detail-page">
     <div class="shell">
       <div class="hero-intro tag-detail-hero">

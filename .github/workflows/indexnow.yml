@@ -1,0 +1,29 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'src/content/posts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test IndexNow with simulated responses
+        run: npm run test:indexnow
+      - name: Wait for the public revision and notify IndexNow
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/indexnow.mjs

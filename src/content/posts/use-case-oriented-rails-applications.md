@@ -143,10 +143,10 @@ Postman.new(phone_number, verify_code).perform
 > 当你需要管理resources，你就必须用rails的方式，也就是面向resource的方式去做，model啦，presenter啦，抽象类啦，都是很方便且有道理的。
 > 但是，当你的业务里面有一个很特殊的功能，它不属于你的主营业务逻辑，且职责单一，随时可以变化甚至移除，那么你就可以考虑使用**use_case**，就像上面的代码那样。
 
-# 总结
+## 总结
 一万个程序员眼里有一万种**最佳实践**，use_case不是所有的场景都适用。但是当你有这样的思维以后，对于如何组织你的use_case，如何保持代码结构整洁肯定是有一定帮助的。
 
-# Referreces
+## References
 - [Architecture the Lost Years by Robert Martin](https://medium.com/magnetis-backstage/clean-architecture-on-rails-e5e82e8cd326)
 - [Clean architecture on rails by Fabiano Beselga](https://www.youtube.com/watch?v=WpkDN78P884)
 - [caze gem](https://github.com/magnetis/caze)
